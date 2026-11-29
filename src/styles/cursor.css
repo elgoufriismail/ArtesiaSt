@@ -1,0 +1,18 @@
+/* Client change (2026-11-29): the Artesia star character is the site cursor.
+   - everywhere: star 32 px (click point = the star's top tip, 16 1)
+   - links / buttons / clickable cards: star 40 px (tip 20 2), so clickable things still read as clickable
+   - text fields keep the I-beam; the Story A gallery keeps its own "View" badge (Story.module.css, cursor: none,
+     higher specificity than the rules below)
+   Each property is declared three times: plain url first, then -webkit-image-set / image-set for sharp 2x screens;
+   a browser keeps the last declaration it understands. Touch devices show no cursor, so nothing changes there. */
+html {
+  cursor: url('/cursors/star-32.png') 16 1, auto;
+  cursor: -webkit-image-set(url('/cursors/star-32.png') 1x, url('/cursors/star-32@2x.png') 2x) 16 1, auto;
+  cursor: image-set(url('/cursors/star-32.png') 1x, url('/cursors/star-32@2x.png') 2x) 16 1, auto;
+}
+html :is(a[href], button, summary, label, select, [role='button'], input[type='checkbox'], input[type='radio'], input[type='submit']) {
+  cursor: url('/cursors/star-40.png') 20 2, pointer;
+  cursor: -webkit-image-set(url('/cursors/star-40.png') 1x, url('/cursors/star-40@2x.png') 2x) 20 2, pointer;
+  cursor: image-set(url('/cursors/star-40.png') 1x, url('/cursors/star-40@2x.png') 2x) 20 2, pointer;
+}
+html :is(input:not([type='checkbox'], [type='radio'], [type='submit'], [type='button']), textarea) { cursor: text; }

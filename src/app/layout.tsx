@@ -4,6 +4,7 @@ import 'inter-ui/inter-latin.css'; // official Inter 4 static text fonts (OFL) â
 import '@/styles/tokens.css';
 import '@/styles/typography.css';
 import '@/styles/base.css';
+import '@/styles/cursor.css';
 import { SmoothScroll } from '@/components/providers/SmoothScroll';
 import { hoverCssVars } from '@/animations/hover/hoverVars';
 import { BRAND } from '@/content/site';
