@@ -5,6 +5,18 @@
 const s = (slot: string, width: number, height: number, position = '50% 50%') =>
   ({ src: `/standins/${slot}.jpg`, width, height, position }) as const;
 
+/** Hero video (client change 2026-11-30): the mascot loop replaces the hero-portrait still. 3840x2160 / 1920x1080
+ *  H.264, 24 fps, 9.1 s seamless loop, no audio. Character spans x 38.5–66.9 % (centre 52.7 %), y 21.5–79.3 %:
+ *  x 53.6 % centres it in the 26 %-wide window phones show; y 40 % keeps the feet in on screens wider than 16:9. */
+export const HERO_VIDEO = {
+  sources: [
+    { src: '/media/hero-loop-1080.mp4', media: '(max-width: 1199.98px)' },
+    { src: '/media/hero-loop.mp4' },
+  ],
+  poster: '/media/hero-poster.jpg',
+  position: '53.6% 40%',
+} as const;
+
 export const STANDINS = {
   'hero-backdrop': s('hero-backdrop', 2048, 2048, '49.5% 28.4%'),
   'hero-portrait': s('hero-portrait', 2880, 2560, '50% 0%'), // client photo (star character) recomposed for the top-anchored cover crop

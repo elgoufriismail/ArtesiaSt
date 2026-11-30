@@ -9,6 +9,8 @@ import { SplitWords } from '@/components/ui/SplitWords';
 import { PillButton } from '@/components/ui/PillButton';
 import { StandInImage } from '@/components/media/StandInImage';
 import { NoiseOverlay } from '@/components/media/NoiseOverlay';
+import { LoopVideo } from '@/components/media/LoopVideo';
+import { HERO_VIDEO } from '@/content/assets';
 import { DrawnPath } from '@/components/decor/DrawnPath';
 import { HERO } from '@/content/site';
 import styles from './Hero.module.css';
@@ -71,7 +73,7 @@ export function Hero() {
             <span className={`${styles.circle} ${styles.c3}`} />
           </div>
           <div ref={portrait} className={styles.layer} data-ref="Page Intro/Image Container/Image/Hero Image">
-            <StandInImage slot="hero-portrait" className={styles.fill} />
+            <LoopVideo sources={HERO_VIDEO.sources} poster={HERO_VIDEO.poster} position={HERO_VIDEO.position} className={styles.fill} pauseWhenOutside={hero} />
             <NoiseOverlay tile="a" opacity={0.1} />
           </div>
         </div>
