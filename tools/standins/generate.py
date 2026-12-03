@@ -59,7 +59,8 @@ SLOTS = {
 }
 
 # slots whose files now hold real client images: a full run skips them (naming a slot still regenerates it)
-CLIENT_FILES = {'hero-portrait', 'service-1', 'service-2', 'service-3', 'service-4', 'journal-a', 'journal-b', 'journal-c'}
+CLIENT_FILES = {'hero-portrait', 'service-1', 'service-2', 'service-3', 'service-4', 'journal-a', 'journal-b', 'journal-c',
+                'story-a-1', 'story-a-2', 'story-a-3', 'story-a-4', 'story-a-5', 'story-a-6'}
 
 WORK = 512  # render fields at low res then upscale (smooth, fast); grain added at full res
 

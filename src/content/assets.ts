@@ -24,12 +24,12 @@ export const STANDINS = {
   'service-2': s('service-2', 710, 1106), // client project image (Peugeot)
   'service-3': s('service-3', 710, 1106), // client project image (Red Bull)
   'service-4': s('service-4', 710, 1106), // client project image (Samsung)
-  'story-a-1': s('story-a-1', 2048, 2048),
-  'story-a-2': s('story-a-2', 2048, 2048),
-  'story-a-3': s('story-a-3', 2048, 2048),
-  'story-a-4': s('story-a-4', 2048, 2048),
-  'story-a-5': s('story-a-5', 2048, 2048),
-  'story-a-6': s('story-a-6', 2048, 2048),
+  'story-a-1': s('story-a-1', 1333, 2000), // client project image (DeFacto)
+  'story-a-2': s('story-a-2', 1600, 2000), // client project image (Signal)
+  'story-a-3': s('story-a-3', 1600, 1600), // client project image (Samsung)
+  'story-a-4': s('story-a-4', 1333, 2000), // client project image (oraimo)
+  'story-a-5': s('story-a-5', 1600, 2000), // client project image (Ferrari)
+  'story-a-6': s('story-a-6', 1600, 1600), // client project image (Garnier)
   'story-b-1': s('story-b-1', 2048, 2048),
   'story-b-2': s('story-b-2', 2048, 2048),
   'big-quote': s('big-quote', 2048, 2048),

@@ -75,18 +75,18 @@ export const PHILOSOPHY = {
  *  label starts with an NBSP, kept for identical pill width). */
 export const STORIES = {
   a: {
-    eyebrow: 'Real stories. Real progress.',
-    title: 'Learning to rest without guilt.',
-    body: 'Years of long hours and constant worry left Daniel exhausted and distant from the people he loved. Session by session, he learned to slow down, set boundaries, and make room for rest and\u00a0joy.',
+    eyebrow: 'Real ideas. Real impact.',
+    title: 'Stories built frame by frame.',
+    body: 'From global brands to independent artists, every project we take on starts with an idea and ends as a story people remember. Explore the films, 3D worlds and creative campaigns we have brought to\u00a0life.',
     href: './stories/learning-to-rest',
-    // gallery (client change 2026-10-23): alternates left / right column; captions are stand-in copy
+    // gallery: alternates left / right column; client project images, captions = brand names
     gallery: [
-      { slot: 'story-a-1', caption: 'First session' },
-      { slot: 'story-a-2', caption: 'The studio' },
-      { slot: 'story-a-3', caption: 'Slowing down' },
-      { slot: 'story-a-4', caption: 'Weekly rhythm' },
-      { slot: 'story-a-5', caption: 'Boundaries' },
-      { slot: 'story-a-6', caption: 'Rest and joy' },
+      { slot: 'story-a-1', caption: 'DeFacto' },
+      { slot: 'story-a-2', caption: 'Signal' },
+      { slot: 'story-a-3', caption: 'Samsung' },
+      { slot: 'story-a-4', caption: 'oraimo' },
+      { slot: 'story-a-5', caption: 'Ferrari' },
+      { slot: 'story-a-6', caption: 'Garnier' },
     ],
   },
   b: {
@@ -99,7 +99,7 @@ export const STORIES = {
       { slot: 'story-b-2', caption: 'Steady again' },
     ],
   },
-  cta: '\u00a0Read full story',
+  cta: '\u00a0View all projects',
 } as const;
 
 /** How It Works. Section title kept as a functional label (two colours like the original: "How " ink,
