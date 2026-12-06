@@ -216,17 +216,17 @@ export const NUMBERS = [
  *  questions 41/41/48/35/35/40, answers 144/175/126/172/127/162+195), fitted to the natural line counts of every
  *  question and answer paragraph at all 8 viewports. Item 1 starts open (the original CMS "Open" flag). */
 export const FAQ = {
-  title: ['Your worries, ', 'addressed.'] as const,
-  intro: 'Starting something new brings questions. Here are the ones we hear most, answered plainly.',
-  helper: 'Still unsure about anything? Send us a short note and we will get back to you gently.',
-  cta: { label: 'Inside The Studio', href: './about' } satisfies Cta,
+  title: ['Your questions, ', 'answered.'] as const,
+  intro: 'Starting a creative project brings questions. Here are the ones we hear most, answered simply.',
+  helper: 'Still have a question? Send us a short message and we will get back to you within 24 hours.',
+  // client change: CTA opens an email to the studio (same address as the footer)
+  cta: { label: 'Contact us', href: 'mailto:t.rachidy@artesiast.com' } satisfies Cta,
   items: [
-    { open: true, q: 'Is counselling right for someone like me?', a: ['Counselling is not only for moments of real crisis. It suits anyone who wants more clarity, steadier habits or simply space to think things through.'] },
-    { open: false, q: 'What happens in our very first session?', a: ['We start with a relaxed conversation about what brings you here, what you hope will change and how you like to work, so we can shape a plan that fits you from the start.'] },
-    { open: false, q: 'Can I choose between online and studio sessions?', a: ['Yes. You can meet us in our quiet studio or join from home by video call, and switch between the two whenever it suits you.'] },
-    { open: false, q: 'How often should we plan to meet?', a: ['Most of us start with weekly sessions and later move to every second week. We look at the rhythm together from time to time and adjust it to your energy, your week and your goals.'] },
-    { open: false, q: 'Will what I tell you stay private?', a: ['Always. Everything you share stays between us, apart from the rare situations where the law requires us to act to keep someone safe.'] },
-    { open: false, q: 'What if I am unsure what to talk about?', a: ['That is completely fine and really common. Many people arrive without a clear topic, and the first sessions are simply about noticing what feels heavy right now.', 'Over time the threads tend to become clearer. We follow whatever matters most to you at your own pace, and you are always free to pause, change direction or bring something new to a session.'] },
+    { open: true, q: 'How much does a project cost?', a: ['Every project is different, so there’s no fixed price. The budget depends on your idea, the scope and what you need. Let’s talk and set up a meeting so we can understand your project and build a budget that fits it.'] },
+    { open: false, q: 'How long does a typical project take?', a: ['It depends on the size and complexity of the project. A short social media piece can be ready in a few days, while a commercial, short film or 3D animation can take several weeks. We give you a clear timeline once we’ve discussed your project.'] },
+    { open: false, q: 'Do you only shoot, or do 3D and post‑production too?', a: ['We handle everything from start to finish: concept, scriptwriting, shooting, 3D animation, editing, color grading and sound. You can work with us on the full project or on just one part of it.'] },
+    { open: false, q: 'Do you work with clients remotely?', a: ['Yes. We work with clients locally and internationally. Calls, shared files and regular updates keep you involved at every step, wherever you are.'] },
+    { open: false, q: 'What do I need to prepare before we start?', a: ['Just bring your idea, even if it’s not fully clear yet. References, your goals, your target audience and any deadline help us a lot. We’ll take care of the rest together.'] },
   ],
 } as const;
 
