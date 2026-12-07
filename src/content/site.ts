@@ -66,7 +66,7 @@ export const SERVICES = {
 export const PHILOSOPHY = {
   label: 'Our Philosophy',
   statement:
-    'At Artesia\u00a0Studio, we don\u2019t follow trends — we create worlds. Through bold ideas, cinematic craft and fearless imagination, we turn your vision into\u00a0cinema.',
+    'At Artesia\u00a0Studio, we don\u2019t follow trends, we create worlds. Through bold ideas, cinematic craft and fearless imagination, we turn your vision into\u00a0cinema.',
   cta: { label: 'Discover our studio', href: './about' } satisfies Cta,
 } as const;
 
@@ -107,7 +107,7 @@ export const STORIES = {
  *  (lead ≈199, steps ≈240 / 262 / 222) fitted to its line counts at all 8 viewports. */
 export const HOW_IT_WORKS = {
   title: ['How ', 'It Works'] as const,
-  lead: 'Every great project starts with a conversation. We listen to your idea, shape it into a clear creative vision, then bring it to life through filmmaking, 3D and post\u2011production — frame by frame, until it looks exactly like you dreamed.',
+  lead: 'Every great project starts with a conversation. We listen to your idea, shape it into a clear creative vision, then bring it to life through filmmaking, 3D and post\u2011production, frame by frame, until it looks exactly like you dreamed.',
   steps: [
     {
       title: 'Share Your Vision',
