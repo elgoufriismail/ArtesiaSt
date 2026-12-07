@@ -1,4 +1,5 @@
 # Regenerates quoteA / quoteB (Big Quote lines) in src/components/decor/paths.ts.
+# NOTE (2026-12-07): no longer applied, the site now uses the original template's exact Big Quote paths (paths.ts).
 # Run from the repo root: python3 tools/quote-lines/generate.py [--preview out.json]
 # A calligraphic stroke: a point travels down the 6000-unit path (y -4000 → 2000, only y 0–2000 is on screen) while
 # swinging left and right; where its vertical swing exceeds the descent it draws a smooth loop. Loop size, swing width
