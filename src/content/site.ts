@@ -7,7 +7,18 @@
  */
 import type { Cta } from './types';
 
-export const BRAND = { name: 'Calm Shore', wordmark: 'artesia—studio' } as const;
+export const BRAND = { name: 'Artesia Studio', wordmark: 'artesia—studio' } as const;
+
+/** Page metadata: browser tab title, search result text and the link preview (WhatsApp, LinkedIn, Facebook, X).
+ *  The preview image, favicon and app icons are files in src/app (opengraph-image.jpg, icon.png, apple-icon.png, favicon.ico). */
+export const SITE = {
+  title: 'Artesia Studio — Where Ideas Become Cinema',
+  description: 'Artesia Studio is a creative house for filmmaking, 3D and bold visual ideas, turning concepts into cinematic stories for brands, artists and visionaries.',
+  // public address for absolute preview-image links: NEXT_PUBLIC_SITE_URL if set, else the Vercel project's own
+  // address (set by Vercel at build time), else the client's domain (from t.rachidy@artesiast.com)
+  url: process.env.NEXT_PUBLIC_SITE_URL
+    ?? (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : 'https://artesiast.com'),
+} as const;
 
 export const NAV = {
   links: [

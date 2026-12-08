@@ -7,9 +7,16 @@ import '@/styles/base.css';
 import '@/styles/cursor.css';
 import { SmoothScroll } from '@/components/providers/SmoothScroll';
 import { hoverCssVars } from '@/animations/hover/hoverVars';
-import { BRAND } from '@/content/site';
+import { BRAND, SITE } from '@/content/site';
 
-export const metadata: Metadata = { title: BRAND.name };
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE.url),
+  title: SITE.title,
+  description: SITE.description,
+  applicationName: BRAND.name,
+  openGraph: { type: 'website', siteName: BRAND.name, title: SITE.title, description: SITE.description, url: '/', locale: 'en_US' },
+  twitter: { card: 'summary_large_image', title: SITE.title, description: SITE.description },
+};
 export const viewport: Viewport = { width: 'device-width' };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
