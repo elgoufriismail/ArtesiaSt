@@ -76,9 +76,9 @@
 @media (min-width: 810px) and (max-width: 1199.98px) {
   .root { gap: 32px; padding: 120px 0; }
   .header { padding: 0 32px; }
-  .articles { gap: 80px; padding: 0 40px; }
+  .articles { flex-wrap: wrap; gap: 64px 80px; padding: 0 40px; }
+  .col { flex: 0 0 calc((100% - 80px) / 2); }   /* two per row; card C wraps and sits centred below */
   .colB { padding-top: 0; }
-  .colC { display: none; }   /* card C is not part of the tablet layout */
 }
 
 @media (max-width: 809.98px) {
@@ -87,5 +87,4 @@
   .articles { flex-direction: column; justify-content: flex-start; gap: 40px; padding: 0 16px; }
   .col { flex: none; width: 100%; }
   .colB { padding-top: 0; }
-  .colC { display: none; }   /* nor of the phone layout */
 }

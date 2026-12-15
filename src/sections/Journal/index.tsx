@@ -19,7 +19,7 @@ import styles from './Journal.module.css';
  * Header (max 1600, padding 0 56/32/8) → Text Container (gap 30): Section Icon (64 masked icon + eyebrow, gap 24),
  * Headline (gap 24): sans H2 with an explicit break + intro (max 640), pill.
  * Articles (max 1600, padding 0 64/40/16, gap 120/80; phone: column, gap 40): three columns on desktop (the middle one
- * padded 100 px down), two on tablet and phone (card C is not part of those layouts). Article: square image link
+ * padded 100 px down); tablet wraps two per row with card C centred below; phone stacks all three. Article: square image link
  * (hairline outline stroke at measured insets + centred blob-masked photo with its own aspect and a noise layer),
  * then Text (gap 24): Container (gap 16) with the linked serif title (max 340) and a 2-line-clamped excerpt (max 340,
  * ellipsis), and a pill.
