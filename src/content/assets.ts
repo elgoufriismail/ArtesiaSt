@@ -17,6 +17,10 @@ export const HERO_VIDEO = {
   position: '53.6% 40%',
 } as const;
 
+/** Join section backdrop (client image, 1920x1080): dark wine gradient with line doodles in two columns at the
+ *  left and right edges (x 2–28 % and 76–98 %), empty centre for the text. */
+export const JOIN_BACKDROP = { src: '/media/join-backdrop.jpg', width: 1920, height: 1080 } as const;
+
 export const STANDINS = {
   'hero-backdrop': s('hero-backdrop', 2048, 2048, '49.5% 28.4%'),
   'hero-portrait': s('hero-portrait', 2880, 2560, '50% 0%'), // client photo (star character) recomposed for the top-anchored cover crop

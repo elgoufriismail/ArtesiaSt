@@ -1,0 +1,128 @@
+/* Join (client addition 2026-12-19). Padding follows the site's section tiers: 160 / 120 / 120 vertical.
+   Breakpoints (literal): desktop >=1200 · tablet 810–1199.98 · phone <=809.98 */
+.root {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: max(100vh, 900px);
+  padding: 160px 24px;
+  overflow: hidden;
+  background: #170c10; /* backdrop base, seen while the image loads */
+  color: var(--c-white);
+}
+
+/* backdrop + its brightened copy (zoom / drift set by joinSection) */
+.bg,
+.lit {
+  position: absolute;
+  inset: -3% 0;
+  z-index: -3;
+  background: var(--join-bg) 50% 50% / cover no-repeat;
+  will-change: transform;
+}
+/* spotlight: the doodles brighten inside a soft circle at (--mx, --my) */
+.lit {
+  --mx: 50%;
+  --my: 50%;
+  --r: 260px;
+  z-index: -2;
+  opacity: 0;
+  filter: brightness(2.4) saturate(1.25);
+  -webkit-mask-image: radial-gradient(circle var(--r) at var(--mx) var(--my), #000 0%, rgba(0, 0, 0, 0.55) 40%, transparent 100%);
+  mask-image: radial-gradient(circle var(--r) at var(--mx) var(--my), #000 0%, rgba(0, 0, 0, 0.55) 40%, transparent 100%);
+  transition: opacity 0.6s var(--ease-framer);
+}
+.root[data-lit] .lit { opacity: 1; }
+
+/* slow breathing glow behind the text */
+.aura {
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 50%;
+  width: min(1100px, 120vw);
+  aspect-ratio: 1.6;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, rgba(140, 30, 55, 0.32), rgba(140, 30, 55, 0) 70%);
+  pointer-events: none;
+  animation: breathe 9s ease-in-out infinite;
+}
+@keyframes breathe {
+  0%, 100% { opacity: 0.55; transform: translate(-50%, -50%) scale(0.92); }
+  50% { opacity: 1; transform: translate(-50%, -50%) scale(1.06); }
+}
+
+/* ── content ── */
+.content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  width: 100%;
+  max-width: 860px;
+  text-align: center;
+}
+.eyebrow { color: var(--c-white-65); }
+.title { color: var(--c-white); }
+.word, .ch { display: inline-block; }
+.rule { width: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent); }
+.body { max-width: 760px; color: rgba(255, 255, 255, 0.78); }
+.meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px; color: rgba(255, 255, 255, 0.55); }
+.meta > span + span::before { content: '\2022'; margin-right: 14px; opacity: 0.6; }
+
+/* pill: soft halo pulse while the section is in view */
+.pillWrap { position: relative; }
+.pillWrap::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: var(--r-pill);
+  opacity: 0;
+  pointer-events: none;
+}
+.root[data-in] .pillWrap::after { animation: halo 2.8s 2.2s ease-out infinite; }
+@keyframes halo {
+  0% { opacity: 1; box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.28); }
+  100% { opacity: 0; box-shadow: 0 0 0 14px rgba(255, 255, 255, 0); }
+}
+
+/* ── entrance (replays on every entry: joinSection toggles [data-in]) ── */
+.rv,
+.ch {
+  opacity: 0;
+  transition-property: opacity, transform, filter;
+  transition-timing-function: var(--ease-reveal);
+  transition-delay: var(--d, 0s);
+}
+.rv { transform: translateY(24px); filter: blur(8px); transition-duration: 0.9s; }
+.ch { transform: translateY(0.35em) rotate(4deg); filter: blur(10px); transition-duration: 1s; }
+.sentence { opacity: 0; transition: opacity 1.1s var(--ease-reveal); transition-delay: var(--d, 0s); }
+.root[data-in] .rv,
+.root[data-in] .ch,
+.root[data-in] .sentence { opacity: 1; transform: none; filter: none; }
+.root[data-in] .rule { width: 120px; transition: width 1.2s 0.9s var(--ease-reveal); }
+
+@media (max-width: 1199.98px) {
+  .root { min-height: 100vh; padding: 120px 32px; }
+}
+
+@media (max-width: 809.98px) {
+  .root { min-height: 0; padding: 120px 16px; }
+  /* narrow frame: show the left doodle column rather than the empty centre */
+  .bg, .lit { background-position: 4% 50%; }
+  .lit { --r: 160px; }
+  .meta { flex-direction: column; align-items: center; gap: 2px; }
+  .meta > span + span::before { content: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rv, .ch, .sentence { opacity: 1; transform: none; filter: none; transition: none; }
+  .rule { width: 120px; }
+  .aura, .pillWrap::after { animation: none !important; }
+}

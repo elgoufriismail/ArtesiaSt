@@ -198,7 +198,7 @@ export const BIG_QUOTE = {
 
 /** Journal. Stand-in copy with the original's budgets (eyebrow 11, H2 40 on two lines with an explicit break, intro
  *  96, pill 15, titles 32 / 24 / 30, excerpts 95 / 83 / 277 — the third one clamped to two lines with an ellipsis),
- *  fitted to its line counts. Card C only exists on desktop. Pill labels chosen to render
+ *  fitted to its line counts. Pill labels chosen to render
  *  within 0.4 px of the original label widths (pill geometry); no original text reused (clash-checked). */
 export const JOURNAL = {
   // client change: the Journal cards now introduce the team (name + role, short bio, profile link)
@@ -212,6 +212,21 @@ export const JOURNAL = {
     { key: 'B', slot: 'journal-b', mask: 'blobB', stroke: 'journalStrokeB', title: 'Taha Rachidy', role: 'Founder & Creative Director', excerpt: 'The mind behind Artesia Studio, turning bold ideas into cinematic stories and 3D\u00a0worlds.', href: './journal/when-everything-feels-loud' },
     { key: 'C', slot: 'journal-c', mask: 'blobC', stroke: 'journalStrokeC', title: 'Simo Rofka', role: 'DOP & Filmmaker', excerpt: 'Behind the camera on every shoot, shaping the light, the lens and the story of each\u00a0frame.', href: './journal/how-to-start-again-after-loss' },
   ],
+} as const;
+
+/** Join (client addition 2026-12-19): recruitment section between the Journal and the FAQ, on the client's doodle
+ *  backdrop. The body is split into sentences so they can fade in one after another. The apply link is a mailto
+ *  placeholder until the client names a form or page. */
+export const JOIN = {
+  eyebrow: 'We\u2019re expanding our collective',
+  title: 'Join Artists',
+  body: [
+    'We are a collective of filmmakers, 3D artists, and visual storytellers pushing the boundaries of creative process from concept to screen.',
+    'Join our team at Artesia Studio to collaborate on bold, cinematic projects, work with passionate creators, enjoy creative freedom, and elevate your craft.',
+    'We believe in bringing visionary minds together to turn ambitious ideas into lasting\u00a0stories.',
+  ],
+  cta: { label: 'Apply now & join the team', href: 'mailto:t.rachidy@artesiast.com?subject=Joining%20Artesia%20Studio' } satisfies Cta,
+  meta: ['Share your portfolio and info', 'Takes 5 minutes', 'Open to 3D artists, filmmakers, animators & creators'],
 } as const;
 
 /** Numbers. The counter values are the original's (start → end, like the Pricing prices); the two-line labels are

@@ -10,6 +10,7 @@ import { HowItWorks } from '@/sections/HowItWorks';
 import { TextSection } from '@/sections/TextSection';
 import { Quote } from '@/sections/Quote';
 import { Journal } from '@/sections/Journal';
+import { Join } from '@/sections/Join';
 import { Faq } from '@/sections/Faq';
 import { Footer } from '@/sections/Footer';
 import styles from './page.module.css';
@@ -35,6 +36,7 @@ export default function Home() {
         <TextSection index={1} />
         <Quote />
         <Journal />
+        <Join />
         <Faq />
       </main>
       <Footer />

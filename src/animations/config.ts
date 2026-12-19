@@ -198,6 +198,21 @@ export const ANIM = {
     },
   },
 
+  /* ── Join section (client addition 2026-12-19) ───────────────────── */
+  /** Entrance (CSS transitions, toggled by `in`): plays when `enterRatio` of the section is in view, resets once it
+   *  is fully out (replays like B9). Backdrop: scrubbed zoom `zoom[0]` → `zoom[1]` and drift ± `drift` px over the
+   *  section's pass through the viewport. Spotlight: a brightened copy of the backdrop masked to a circle that
+   *  follows the cursor (`follow` = lerp per frame); after `idleAfter` s without pointer moves (and always on touch)
+   *  it wanders on a slow Lissajous path (`wander` rad/s per axis, `span` of the section per axis). */
+  join: {
+    enterRatio: 0.25,
+    zoom: [1.07, 1] as const,
+    drift: 20,
+    follow: 0.08,
+    idleAfter: 2.5,
+    wander: { x: 0.23, y: 0.37, spanX: 0.4, spanY: 0.32 },
+  },
+
   /* ── B13 footer background ───────────────────────────────────────── */
   /** Footer background sits `offset` px above the footer and travels 0 → offset as it scrolls in
    *  (linear, from its top entering the viewport to the page end) — recon: 320 @1440, 160 @1024. */
