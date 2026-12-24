@@ -92,10 +92,10 @@
  },
  "journal-c": {
   "file": "/standins/journal-c.jpg",
-  "width": 1493,
+  "width": 1500,
   "height": 2000,
   "replacesOriginal": "ZMX4xonC6WvSRyRzHHgOkTDzw4",
-  "note": "CLIENT PORTRAIT: Simo Rofka (1493x2000, sRGB); object-position 50% 12%"
+  "note": "CLIENT PORTRAIT: Simo Rofka (1500x2000, sRGB; replaced 2026-12-24); object-position 50% 12%"
  },
  "footer": {
   "file": "/standins/footer.jpg",
