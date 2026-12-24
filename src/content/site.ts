@@ -215,8 +215,8 @@ export const JOURNAL = {
 } as const;
 
 /** Join (client addition 2026-12-19): recruitment section between the Journal and the FAQ, on the client's doodle
- *  backdrop. The body is split into sentences so they can fade in one after another. The apply link is a mailto
- *  placeholder until the client names a form or page. */
+ *  backdrop. The body is split into sentences so they can fade in one after another. The apply pill opens the application
+ *  panel (sections/Join/ApplyDialog). */
 export const JOIN = {
   eyebrow: 'We\u2019re expanding our collective',
   title: 'Join Artists',
@@ -225,8 +225,30 @@ export const JOIN = {
     'Join our team at Artesia Studio to collaborate on bold, cinematic projects, work with passionate creators, enjoy creative freedom, and elevate your craft.',
     'We believe in bringing visionary minds together to turn ambitious ideas into lasting\u00a0stories.',
   ],
-  cta: { label: 'Apply now & join the team', href: 'mailto:t.rachidy@artesiast.com?subject=Joining%20Artesia%20Studio' } satisfies Cta,
+  cta: { label: 'Apply now & join the team', href: '#apply' } satisfies Cta,
   meta: ['Share your portfolio and info', 'Takes 5 minutes', 'Open to 3D artists, filmmakers, animators & creators'],
+  /** application panel (opens from the pill; posts to /api/apply, which emails the studio) */
+  form: {
+    eyebrow: 'Join Artists',
+    title: 'Apply to join the\u00a0team',
+    intro: 'Tell us who you are and show us your work. We read every application and reply within a few\u00a0days.',
+    fields: {
+      name: { label: 'Full name', placeholder: 'Your full name' },
+      phone: { label: 'Phone number', placeholder: '+212 6 00 00 00 00' },
+      email: { label: 'Email', placeholder: 'you@example.com' },
+      portfolio: { label: 'Portfolio link', placeholder: 'https://' },
+      pdf: { label: 'CV or portfolio (PDF)', drop: 'Drop your PDF here or ', browse: 'browse', hint: 'PDF only, up to 4\u00a0MB', remove: 'Remove file' },
+    },
+    errors: {
+      pdfType: 'Please choose a PDF file.',
+      pdfSize: 'This PDF is larger than 4\u00a0MB. Please upload a smaller one.',
+      send: 'Your application could not be sent. Please try again, or email us at\u00a0',
+    },
+    contactEmail: 't.rachidy@artesiast.com',
+    submit: { idle: 'Send application', success: 'Application sent' },
+    success: { title: 'Thank you!', body: 'Your application is on its way to our team. We will get back to you\u00a0soon.', close: 'Back to the site' },
+    close: 'Close',
+  },
 } as const;
 
 /** Numbers. The counter values are the original's (start → end, like the Pricing prices); the two-line labels are

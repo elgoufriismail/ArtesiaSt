@@ -1,12 +1,13 @@
 'use client';
 
-import { useRef, type CSSProperties } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { useGsap } from '@/hooks/useGsap';
 import { PillButton } from '@/components/ui/PillButton';
 import { NoiseOverlay } from '@/components/media/NoiseOverlay';
 import { joinSection } from '@/animations/join/joinSection';
 import { JOIN_BACKDROP } from '@/content/assets';
 import { JOIN } from '@/content/site';
+import { ApplyDialog } from './ApplyDialog';
 import styles from './Join.module.css';
 
 /**
@@ -17,12 +18,17 @@ import styles from './Join.module.css';
  * Motion (animations/join/joinSection + CSS): letters rise out of a blur, the rule draws, sentences fade in one by
  * one, then pill and meta; the pill pulses softly while in view. Backdrop zooms out / drifts with scroll; a cursor
  * spotlight lights up the doodles (wanders by itself on touch or when idle).
+ * The pill opens the application panel (ApplyDialog), also opened by a link to #apply.
  */
 export function Join() {
   const root = useRef<HTMLElement>(null);
   const bg = useRef<HTMLDivElement>(null);
   const lit = useRef<HTMLDivElement>(null);
   const c = JOIN;
+  const [apply, setApply] = useState(false);
+
+  // a shared link to …/#apply opens the form directly
+  useEffect(() => { if (window.location.hash === c.cta.href) setApply(true); }, [c.cta.href]);
 
   useGsap(root, () => {
     if (!root.current || !bg.current || !lit.current) return;
@@ -61,7 +67,7 @@ export function Join() {
           ))}
         </p>
         <div className={`${styles.pillWrap} ${styles.rv}`} style={{ '--d': '1.35s' } as CSSProperties}>
-          <PillButton label={c.cta.label} href={c.cta.href} variant="white" dataRef="Join/Apply" />
+          <PillButton as="button" label={c.cta.label} variant="white" onClick={() => setApply(true)} ariaExpanded={apply} dataRef="Join/Apply" />
         </div>
         <p className={`t-small ${styles.meta}`}>
           {c.meta.map((m, i) => (
@@ -69,6 +75,7 @@ export function Join() {
           ))}
         </p>
       </div>
+      <ApplyDialog open={apply} onClose={() => setApply(false)} />
     </section>
   );
 }
