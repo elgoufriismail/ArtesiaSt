@@ -9,6 +9,7 @@ import { ParallaxImage } from '@/components/media/ParallaxImage';
 import { reveal } from '@/animations/scroll/reveal';
 import { storyGallery } from '@/animations/story/storyGallery';
 import { STORIES } from '@/content/site';
+import { externalProps } from '@/lib/links';
 import styles from './Story.module.css';
 
 /** Photo shapes in gallery order (left column takes 1, 3, 5; right column 2, 4, 6). */
@@ -72,6 +73,7 @@ export function Story({ variant }: { variant: 'a' | 'b' }) {
                           key={p.slot}
                           className={styles.item}
                           href={c.href}
+                          {...externalProps(c.href)}
                           aria-label={`${c.title} — ${p.caption}`}
                           data-gallery="item"
                           style={{ '--ratio': RATIOS[p.i % RATIOS.length] } as React.CSSProperties}

@@ -2,6 +2,7 @@
 
 import { FacebookLogo, InstagramLogo, ThreadsLogo, YoutubeLogo } from '@phosphor-icons/react';
 import { SOCIALS } from '@/content/site';
+import { externalProps } from '@/lib/links';
 import styles from './SocialRow.module.css';
 
 const ICONS = { instagram: InstagramLogo, threads: ThreadsLogo, facebook: FacebookLogo, youtube: YoutubeLogo };
@@ -13,7 +14,7 @@ export function SocialRow({ tone = 'dark', className, dataRef, variant = 'Deskto
       {SOCIALS.map((s, i) => {
         const Icon = ICONS[s.icon];
         return (
-          <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" className={styles.icon} aria-label={`${s.label} (opens in a new tab)`} data-ref={dataRef && `${dataRef}/${variant}${i ? `#${i + 1}` : ''}`}>
+          <a key={s.label} href={s.href} {...externalProps(s.href)} className={styles.icon} aria-label={`${s.label} (opens in a new tab)`} data-ref={dataRef && `${dataRef}/${variant}${i ? `#${i + 1}` : ''}`}>
             <Icon size={24} weight="regular" />
           </a>
         );

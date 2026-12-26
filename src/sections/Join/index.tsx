@@ -40,7 +40,7 @@ export function Join() {
   const words = c.title.split(' ');
 
   return (
-    <section ref={root} className={styles.root} style={backdrop} data-ref="Join" data-nav-theme="light" aria-labelledby="join-title">
+    <section ref={root} id="join" className={styles.root} style={backdrop} data-ref="Join" data-nav-theme="light" aria-labelledby="join-title">
       <div ref={bg} className={styles.bg} aria-hidden="true" />
       <div ref={lit} className={styles.lit} aria-hidden="true" />
       <div className={styles.aura} aria-hidden="true" />

@@ -20,6 +20,9 @@ export const SITE = {
     ?? (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : 'https://artesiast.com'),
 } as const;
 
+/** The studio's Instagram: the socials row, and the project links until each project has its own video link. */
+export const STUDIO_INSTAGRAM = 'https://www.instagram.com/artesia_studios/';
+
 export const NAV = {
   links: [
     // client change: one-page site, the menu scrolls to its section (ids on the section roots)
@@ -39,7 +42,7 @@ export const HERO = {
   // budget: 216 chars · 34 words · 5 lines @427px (first line indented 20% + 16px)
   intro:
     'Artesia Studio is a creative house for filmmaking, 3D and bold visual ideas. We work with brands, artists and visionaries to turn concepts into cinematic stories, from the first spark of an idea to the final frame, on projects of every scale.',
-  cta: { label: 'Explore our work', href: './book-a-session' } satisfies Cta,
+  cta: { label: 'Explore our work', href: '#works' } satisfies Cta,
 } as const;
 
 /** BalanceSection ("Toggle"). Stand-in copy written to the original's budgets
@@ -63,7 +66,7 @@ export const BALANCE = {
 export const SERVICES = {
   // client change: cards show the project images only (no title / description); `name` labels each link for screen readers
   readMore: 'read more',
-  href: './services',
+  href: STUDIO_INSTAGRAM, // project cards open the studio's Instagram until each project has its own link
   cards: [
     { key: 'A', slot: 'service-1', name: 'Fitness Park' },
     { key: 'B', slot: 'service-2', name: 'Peugeot' },
@@ -79,7 +82,7 @@ export const PHILOSOPHY = {
   label: 'Our Philosophy',
   statement:
     'At Artesia\u00a0Studio, we don\u2019t follow trends, we create worlds. Through bold ideas, cinematic craft and fearless imagination, we turn your vision into\u00a0cinema.',
-  cta: { label: 'Discover our studio', href: './about' } satisfies Cta,
+  cta: { label: 'Discover our studio', href: STUDIO_INSTAGRAM } satisfies Cta,
 } as const;
 
 /** Stories A and B (same original component). Stand-in copy fitted to the original line counts; paragraphs
@@ -90,7 +93,7 @@ export const STORIES = {
     eyebrow: 'Real ideas. Real impact.',
     title: 'Stories built frame by frame.',
     body: 'From global brands to independent artists, every project we take on starts with an idea and ends as a story people remember. Explore the films, 3D worlds and creative campaigns we have brought to\u00a0life.',
-    href: './stories/learning-to-rest',
+    href: STUDIO_INSTAGRAM, // "View all projects" and the gallery photos
     // gallery: alternates left / right column; client project images, captions = brand names
     gallery: [
       { slot: 'story-a-1', caption: 'DeFacto' },
@@ -180,7 +183,7 @@ export const TEXT_SECTIONS = [
     title: ['Every project is shaped around your brand, your vision and ', 'the story you\u00a0tell.'],
     body: {
       before: 'We blend cinematic filmmaking, 3D and creative direction with a personal\u00a0touch. We shoot on location, in studio or fully in\u00a03D. Curious how we\u00a0work? Meet ',
-      link: { label: 'our\u00a0studio', href: './about' },
+      link: { label: 'our\u00a0studio', href: '#team' },
       after: ' and the creative minds behind every\u00a0frame.',
     },
   },
@@ -206,10 +209,10 @@ export const JOURNAL = {
   label: 'Behind the scenes',
   title: ['Stories From Inside the', 'Creative Process'] as const,
   intro: 'Behind\u2011the\u2011scenes breakdowns, creative tips and ideas on filmmaking, 3D and visual storytelling, straight from our\u00a0studio.',
-  cta: { label: 'Browse Journal', href: './journal' } satisfies Cta,
+  cta: { label: 'Join the team', href: '#join' } satisfies Cta,
   readMore: 'View profile',
   articles: [
-    { key: 'A', slot: 'journal-a', mask: 'blobA', stroke: 'journalStrokeA', title: 'Lina Berrada', role: 'Studio Manager', excerpt: 'Keeps every production on track and every client in the loop, from brief to\u00a0delivery.', href: './journal/finding-calm-in-crowded-weeks' },
+    { key: 'A', slot: 'journal-a', mask: 'blobA', stroke: 'journalStrokeA', title: 'Lina Berrada', role: 'Studio Manager', excerpt: 'Keeps every production on track and every client in the loop, from brief to\u00a0delivery.', href: '' }, // no profile link yet: card shows without links
     { key: 'B', slot: 'journal-b', mask: 'blobB', stroke: 'journalStrokeB', title: 'Taha Rachidy', role: 'Founder & Creative Director', excerpt: 'The mind behind Artesia Studio, turning bold ideas into cinematic stories and 3D\u00a0worlds.', href: 'https://www.instagram.com/rachidy_taha/' },
     { key: 'C', slot: 'journal-c', mask: 'blobC', stroke: 'journalStrokeC', title: 'Simo Rofka', role: 'DOP & Filmmaker', excerpt: 'Behind the camera on every shoot, shaping the light, the lens and the story of each\u00a0frame.', href: 'https://www.instagram.com/simorofka1/' },
   ],
@@ -311,14 +314,13 @@ export const FOOTER = {
   sitemap: [
     [
       { label: 'Main Page', href: './' },
-      { label: 'About', href: './about' },
-      { label: 'Services', href: './services' },
-      { label: 'Works', href: './stories' },
-      { label: 'Our team', href: './stories' },
-      { label: 'Journal', href: './journal' },
+      // client change: one-page site, the sitemap scrolls to the sections (Journal / Article removed)
+      { label: 'About', href: '#studio' },
+      { label: 'Services', href: '#services' },
+      { label: 'Works', href: '#works' },
+      { label: 'Our team', href: '#team' },
     ],
     [
-      { label: 'Article', href: './journal' },
       { label: 'Start a Project', href: './book-a-session' },
       { label: 'Privacy Policy', href: './legal/privacy-policy' },
       { label: 'Terms of Use', href: './legal/terms-of-use' },
@@ -334,7 +336,7 @@ export const FOOTER = {
 
 export const SOCIALS = [
   // client links (share-tracking parameters stripped)
-  { label: 'Instagram', href: 'https://www.instagram.com/artesia_studios/', icon: 'instagram' },
+  { label: 'Instagram', href: STUDIO_INSTAGRAM, icon: 'instagram' },
   { label: 'Threads', href: 'https://www.threads.com/', icon: 'threads' },
   { label: 'Facebook', href: 'https://facebook.com', icon: 'facebook' },
   { label: 'YouTube', href: 'https://www.youtube.com/@taharachidy', icon: 'youtube' },

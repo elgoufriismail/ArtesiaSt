@@ -6,6 +6,7 @@ import { useBreakpoint } from '@/hooks/useBreakpoint';
 import { ParallaxImage } from '@/components/media/ParallaxImage';
 import { cardProximity } from '@/animations/hover/cardProximity';
 import { SERVICES } from '@/content/site';
+import { externalProps } from '@/lib/links';
 import styles from './Services.module.css';
 
 /**
@@ -41,7 +42,7 @@ export function Services() {
             const card = `${C}/Card ${c.key} Container`, link = `${card}/${variant}`;
             return (
               <div key={c.key} className={styles.slot} data-card="" data-ref={card}>
-                <a className={styles.card} href={SERVICES.href} aria-label={`${c.name} project`} data-card-box="" data-ref={link}>
+                <a className={styles.card} href={SERVICES.href} {...externalProps(SERVICES.href)} aria-label={`${c.name} project`} data-card-box="" data-ref={link}>
                   <ParallaxImage slot={c.slot} intensity="services" className={styles.image} dataRef={`${link}/Image`} />
                   <div className={styles.readMore} data-ref={`${link}/Read More`}>
                     <span className={styles.dot} data-ref={`${link}/Read More/Circle A`} />

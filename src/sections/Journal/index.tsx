@@ -10,6 +10,7 @@ import { PATHS } from '@/components/decor/paths';
 import { reveal } from '@/animations/scroll/reveal';
 import { MASKS } from '@/content/assets';
 import { JOURNAL } from '@/content/site';
+import { externalProps } from '@/lib/links';
 import styles from './Journal.module.css';
 
 /**
@@ -59,13 +60,14 @@ export function Journal() {
           const art = `${base}/Articles/Article${i ? `#${i + 1}` : ''}`;
           const img = `${art}/Image Container ${a.key}`;
           const stroke = PATHS[a.stroke];
-          // profile links that leave the site (team members' Instagram) open in a new tab
-          const ext = /^https?:/.test(a.href) ? { target: '_blank', rel: 'noopener noreferrer' } : {};
+          // team cards: a member's profile link (Instagram, new tab); without one the card shows without links
+          const href = a.href || undefined;
+          const ImageLink = href ? 'a' : 'div';
           return (
             <div key={a.key} className={`${styles.col} ${styles[`col${a.key}`]}`}>
               <div className={styles.colInner}>
                 <div className={styles.article} data-ref={art}>
-                  <a className={styles.imageLink} href={a.href} {...ext} aria-label={a.title} data-ref={img}>
+                  <ImageLink className={styles.imageLink} {...(href ? { href, ...externalProps(href), 'aria-label': a.title } : {})} data-ref={img}>
                     <div className={`${styles.stroke} ${styles[`stroke${a.key}`]}`} data-ref={`${img}/Stroke`} aria-hidden="true">
                       <svg viewBox={stroke.viewBox} preserveAspectRatio="none" width="100%" height="100%">
                         <path d={stroke.d} fill="none" stroke="var(--c-green)" strokeWidth={a.key === 'A' ? 0.732532 : 1} opacity={0.21} />
@@ -75,13 +77,13 @@ export function Journal() {
                       <StandInImage slot={a.slot} className={styles.photo} sizes="(min-width: 1200px) 360px, (min-width: 810px) 432px, 100vw" />
                       <NoiseOverlay tile="a" opacity={0.1} inset="-43px 0 -44px" dataRef={`${img}/Image/Noize`} />
                     </div>
-                  </a>
+                  </ImageLink>
                   <div className={styles.text} data-appear="all" data-ref={`${art}/Text`}>
                     <div className={styles.container} data-ref={`${art}/Text/Container`}>
-                      <div className={styles.titleWrap}><h3 className={`t-article-title ${styles.center}`}><a className={styles.titleLink} href={a.href} {...ext}>{a.title}{'role' in a && <span className={styles.role}>{a.role}</span>}</a></h3></div>
+                      <div className={styles.titleWrap}><h3 className={`t-article-title ${styles.center}`}>{href ? <a className={styles.titleLink} href={href} {...externalProps(href)}>{a.title}<span className={styles.role}>{a.role}</span></a> : <>{a.title}<span className={styles.role}>{a.role}</span></>}</h3></div>
                       <div className={styles.excerptWrap}><p className={`t-small ${styles.center}`}>{a.excerpt}</p></div>
                     </div>
-                    <div><PillButton label={c.readMore} href={a.href} external={'target' in ext} dataRef={`${art}/Text/${pill}`} /></div>
+                    {href && <div><PillButton label={c.readMore} href={href} dataRef={`${art}/Text/${pill}`} /></div>}
                   </div>
                 </div>
               </div>

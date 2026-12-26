@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react';
+import { externalProps } from '@/lib/links';
 import styles from './PillButton.module.css';
 
 /**
@@ -22,11 +23,9 @@ export interface PillButtonProps {
   dataRef?: string;
   ariaExpanded?: boolean;
   ariaLabel?: string;
-  /** link leaves the site: opens in a new tab */
-  external?: boolean;
 }
 
-export function PillButton({ label, href, variant = 'green', as = 'a', type = 'button', active, onClick, className, style, dataRef, ariaExpanded, ariaLabel, external }: PillButtonProps) {
+export function PillButton({ label, href, variant = 'green', as = 'a', type = 'button', active, onClick, className, style, dataRef, ariaExpanded, ariaLabel }: PillButtonProps) {
   const cls = [styles.pill, styles[variant], active ? styles.active : '', className ?? ''].join(' ');
   const inner = (
     <>
@@ -44,7 +43,7 @@ export function PillButton({ label, href, variant = 'green', as = 'a', type = 'b
   }
   if (as === 'span') return <span className={cls} style={style} data-ref={dataRef}>{inner}</span>;
   return (
-    <a className={cls} style={style} href={href} onClick={onClick} data-ref={dataRef} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+    <a className={cls} style={style} href={href} onClick={onClick} data-ref={dataRef} {...externalProps(href)}>
       {inner}
     </a>
   );
