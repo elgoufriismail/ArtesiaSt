@@ -210,8 +210,8 @@ export const JOURNAL = {
   readMore: 'View profile',
   articles: [
     { key: 'A', slot: 'journal-a', mask: 'blobA', stroke: 'journalStrokeA', title: 'Lina Berrada', role: 'Studio Manager', excerpt: 'Keeps every production on track and every client in the loop, from brief to\u00a0delivery.', href: './journal/finding-calm-in-crowded-weeks' },
-    { key: 'B', slot: 'journal-b', mask: 'blobB', stroke: 'journalStrokeB', title: 'Taha Rachidy', role: 'Founder & Creative Director', excerpt: 'The mind behind Artesia Studio, turning bold ideas into cinematic stories and 3D\u00a0worlds.', href: './journal/when-everything-feels-loud' },
-    { key: 'C', slot: 'journal-c', mask: 'blobC', stroke: 'journalStrokeC', title: 'Simo Rofka', role: 'DOP & Filmmaker', excerpt: 'Behind the camera on every shoot, shaping the light, the lens and the story of each\u00a0frame.', href: './journal/how-to-start-again-after-loss' },
+    { key: 'B', slot: 'journal-b', mask: 'blobB', stroke: 'journalStrokeB', title: 'Taha Rachidy', role: 'Founder & Creative Director', excerpt: 'The mind behind Artesia Studio, turning bold ideas into cinematic stories and 3D\u00a0worlds.', href: 'https://www.instagram.com/rachidy_taha/' },
+    { key: 'C', slot: 'journal-c', mask: 'blobC', stroke: 'journalStrokeC', title: 'Simo Rofka', role: 'DOP & Filmmaker', excerpt: 'Behind the camera on every shoot, shaping the light, the lens and the story of each\u00a0frame.', href: 'https://www.instagram.com/simorofka1/' },
   ],
 } as const;
 
@@ -333,8 +333,9 @@ export const FOOTER = {
 } as const;
 
 export const SOCIALS = [
-  { label: 'Instagram', href: 'https://instagram.com', icon: 'instagram' },
+  // client links (share-tracking parameters stripped)
+  { label: 'Instagram', href: 'https://www.instagram.com/artesia_studios/', icon: 'instagram' },
   { label: 'Threads', href: 'https://www.threads.com/', icon: 'threads' },
   { label: 'Facebook', href: 'https://facebook.com', icon: 'facebook' },
-  { label: 'YouTube', href: 'https://youtube.com', icon: 'youtube' },
+  { label: 'YouTube', href: 'https://www.youtube.com/@taharachidy', icon: 'youtube' },
 ] as const;

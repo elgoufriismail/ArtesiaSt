@@ -59,11 +59,13 @@ export function Journal() {
           const art = `${base}/Articles/Article${i ? `#${i + 1}` : ''}`;
           const img = `${art}/Image Container ${a.key}`;
           const stroke = PATHS[a.stroke];
+          // profile links that leave the site (team members' Instagram) open in a new tab
+          const ext = /^https?:/.test(a.href) ? { target: '_blank', rel: 'noopener noreferrer' } : {};
           return (
             <div key={a.key} className={`${styles.col} ${styles[`col${a.key}`]}`}>
               <div className={styles.colInner}>
                 <div className={styles.article} data-ref={art}>
-                  <a className={styles.imageLink} href={a.href} aria-label={a.title} data-ref={img}>
+                  <a className={styles.imageLink} href={a.href} {...ext} aria-label={a.title} data-ref={img}>
                     <div className={`${styles.stroke} ${styles[`stroke${a.key}`]}`} data-ref={`${img}/Stroke`} aria-hidden="true">
                       <svg viewBox={stroke.viewBox} preserveAspectRatio="none" width="100%" height="100%">
                         <path d={stroke.d} fill="none" stroke="var(--c-green)" strokeWidth={a.key === 'A' ? 0.732532 : 1} opacity={0.21} />
@@ -76,10 +78,10 @@ export function Journal() {
                   </a>
                   <div className={styles.text} data-appear="all" data-ref={`${art}/Text`}>
                     <div className={styles.container} data-ref={`${art}/Text/Container`}>
-                      <div className={styles.titleWrap}><h3 className={`t-article-title ${styles.center}`}><a className={styles.titleLink} href={a.href}>{a.title}{'role' in a && <span className={styles.role}>{a.role}</span>}</a></h3></div>
+                      <div className={styles.titleWrap}><h3 className={`t-article-title ${styles.center}`}><a className={styles.titleLink} href={a.href} {...ext}>{a.title}{'role' in a && <span className={styles.role}>{a.role}</span>}</a></h3></div>
                       <div className={styles.excerptWrap}><p className={`t-small ${styles.center}`}>{a.excerpt}</p></div>
                     </div>
-                    <div><PillButton label={c.readMore} href={a.href} dataRef={`${art}/Text/${pill}`} /></div>
+                    <div><PillButton label={c.readMore} href={a.href} external={'target' in ext} dataRef={`${art}/Text/${pill}`} /></div>
                   </div>
                 </div>
               </div>
