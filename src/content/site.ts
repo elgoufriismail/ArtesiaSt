@@ -212,7 +212,7 @@ export const JOURNAL = {
   cta: { label: 'Join the team', href: '#join' } satisfies Cta,
   readMore: 'View profile',
   articles: [
-    { key: 'A', slot: 'journal-a', mask: 'blobA', stroke: 'journalStrokeA', title: 'Lina Berrada', role: 'Studio Manager', excerpt: 'Keeps every production on track and every client in the loop, from brief to\u00a0delivery.', href: '' }, // no profile link yet: card shows without links
+    { key: 'A', slot: 'journal-a', mask: 'blobA', stroke: 'journalStrokeA', title: 'Lina Berrada', role: 'Studio Manager', excerpt: 'Keeps every production on track and every client in the loop, from brief to\u00a0delivery.', href: STUDIO_INSTAGRAM }, // studio Instagram until Lina has her own profile link
     { key: 'B', slot: 'journal-b', mask: 'blobB', stroke: 'journalStrokeB', title: 'Taha Rachidy', role: 'Founder & Creative Director', excerpt: 'The mind behind Artesia Studio, turning bold ideas into cinematic stories and 3D\u00a0worlds.', href: 'https://www.instagram.com/rachidy_taha/' },
     { key: 'C', slot: 'journal-c', mask: 'blobC', stroke: 'journalStrokeC', title: 'Simo Rofka', role: 'DOP & Filmmaker', excerpt: 'Behind the camera on every shoot, shaping the light, the lens and the story of each\u00a0frame.', href: 'https://www.instagram.com/simorofka1/' },
   ],
