@@ -34,7 +34,7 @@ export function Services() {
 
   const C = 'Our Services/Cards/Container';
   return (
-    <div ref={root} className={styles.root} data-ref="Our Services" data-nav-theme="dark">
+    <div ref={root} id="services" className={styles.root} data-ref="Our Services" data-nav-theme="dark">
       <div className={styles.cards} data-ref="Our Services/Cards">
         <div className={styles.container} data-ref={C}>
           {SERVICES.cards.map((c) => {

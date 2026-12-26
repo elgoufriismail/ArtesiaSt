@@ -45,7 +45,7 @@ export function Story({ variant }: { variant: 'a' | 'b' }) {
   }, [bp]);
 
   return (
-    <div ref={root} className={`${styles.root} ${variant === 'b' ? styles.b : ''}`} data-ref={name} data-nav-theme="dark">
+    <div ref={root} id={variant === 'a' ? 'works' : undefined} className={`${styles.root} ${variant === 'b' ? styles.b : ''}`} data-ref={name} data-nav-theme="dark">
       <div className={styles.outer}>
         <div className={styles.row}>
           <div className={styles.comp} data-ref={comp}>

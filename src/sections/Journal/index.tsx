@@ -40,7 +40,7 @@ export function Journal() {
   }, [bp]);
 
   return (
-    <div ref={root} className={styles.root} data-ref={base} data-nav-theme="dark">
+    <div ref={root} id="team" className={styles.root} data-ref={base} data-nav-theme="dark">
       <div className={styles.header} data-ref={`${base}/Header`}>
         <div className={styles.textContainer} data-ref={`${base}/Header/Text Container`}>
           <div className={styles.iconBlock} data-ref={`${base}/Header/Text Container/Section Icon`}>

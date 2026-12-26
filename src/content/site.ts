@@ -22,10 +22,11 @@ export const SITE = {
 
 export const NAV = {
   links: [
-    { label: 'Studio', href: './about' },
-    { label: 'Services', href: './services' },
-    { label: 'Works', href: './stories' },
-    { label: 'Journal', href: './journal' },
+    // client change: one-page site, the menu scrolls to its section (ids on the section roots)
+    { label: 'Studio', href: '#studio' },     // Philosophy
+    { label: 'Services', href: '#services' },
+    { label: 'Works', href: '#works' },       // Story A gallery
+    { label: 'Journal', href: '#team' },      // the team cards
   ] satisfies Cta[],
   cta: { label: 'Start a project', href: './book-a-session' } satisfies Cta,
   menuLabel: 'Menu',

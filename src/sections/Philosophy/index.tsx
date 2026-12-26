@@ -33,7 +33,7 @@ export function Philosophy() {
   const P = 'Our Philosophy/Our Philosophy';
   const words = PHILOSOPHY.statement.split(' ');
   return (
-    <div ref={root} className={styles.root} data-ref="Our Philosophy" data-nav-theme="dark">
+    <div ref={root} id="studio" className={styles.root} data-ref="Our Philosophy" data-nav-theme="dark">
       <div className={styles.inner} data-ref={P}>
         <div className={styles.iconBlock} data-ref={`${P}/Icon`}>
           <div className={styles.appear} data-appear=""><div className={styles.icon} aria-hidden="true" /></div>
