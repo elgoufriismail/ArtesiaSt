@@ -22,6 +22,22 @@ export function LoopVideo({ sources, posters, animated, className, position, pau
   // client change 2026-12-28: some phones refuse to autoplay any video (iPhone Low Power Mode, data savers, some
   // browsers) or can't decode it. Then the same loop is shown as an animated image (`animated`), which no phone blocks.
   const [blocked, setBlocked] = useState(false);
+  // `?videodebug` in the address: a small readout of what the browser reports (for diagnosing a phone remotely)
+  const [debug, setDebug] = useState<string | null>(null);
+  useEffect(() => {
+    if (!/[?&]videodebug\b/.test(window.location.search)) return;
+    const id = window.setInterval(() => {
+      const v = ref.current;
+      if (!v) return;
+      setDebug([
+        `src ${v.currentSrc.split('/').pop() || '-'}`, `paused ${v.paused} · t ${v.currentTime.toFixed(1)}`,
+        `ready ${v.readyState} · net ${v.networkState} · err ${v.error ? v.error.code : '-'}`,
+        `muted ${v.muted} · fallback ${blocked}`, `screen ${window.innerWidth}×${window.innerHeight} @${window.devicePixelRatio}`,
+        `reduce ${window.matchMedia('(prefers-reduced-motion: reduce)').matches}`, navigator.userAgent,
+      ].join('\n'));
+    }, 500);
+    return () => clearInterval(id);
+  }, [blocked]);
   useEffect(() => {
     const v = ref.current;
     if (!v || blocked) return;
@@ -42,11 +58,10 @@ export function LoopVideo({ sources, posters, animated, className, position, pau
     // although it has data (no error) gets the animated image after `watchdog` ms
     const kick = () => { if (v.paused) sync(); };
     const gestures = ['touchend', 'click', 'keydown'] as const;
+    // still not moving after 4 s for any reason (blocked, can't decode, stuck loading) → animated image
     const watchdog = window.setTimeout(() => {
-      if (!visible || document.hidden || !v.paused) return;
-      // has data but stays paused (silent block), or could not load / decode any source
-      if (v.readyState >= 2 || v.error || v.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) fallBack();
-    }, 3000);
+      if (visible && !document.hidden && (v.paused || v.currentTime === 0)) fallBack();
+    }, 4000);
     // a video the phone can't decode: the last <source> (or the element) fires 'error' → animated image
     const lastSource = v.querySelector('source:last-of-type');
     v.addEventListener('error', fallBack);
@@ -74,6 +89,9 @@ export function LoopVideo({ sources, posters, animated, className, position, pau
           {animated.slice(0, -1).map((p) => <source key={p.src} srcSet={p.src} media={p.media} type="image/webp" />)}
           <img className={className} src={animated[animated.length - 1].src} alt="" aria-hidden="true" decoding="async" style={fit} />
         </picture>
+      )}
+      {debug && (
+        <pre style={{ position: 'fixed', left: 8, right: 8, bottom: 8, zIndex: 99, margin: 0, padding: 10, borderRadius: 8, background: 'rgba(0,0,0,.8)', color: '#fff', font: '11px/1.4 monospace', whiteSpace: 'pre-wrap', wordBreak: 'break-all' }}>{debug}</pre>
       )}
       <video
         hidden={blocked}
