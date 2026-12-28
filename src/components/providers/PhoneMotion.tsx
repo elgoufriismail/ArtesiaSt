@@ -4,16 +4,15 @@ import { useEffect } from 'react';
 import { withBreakpoints } from '@/animations/core/media';
 import { focusPull, titleRise } from '@/animations/phone/phoneMotion';
 
-/** Photos that pull into focus on phones: service cards, Works gallery, Big Quote, team portraits. */
+/** Photos that pull into focus on phones: service cards, Big Quote, team portraits (the Works section keeps its own reveal). */
 const FOCUS = [
   '[data-ref^="Our Services/Cards/Container/"][data-ref$="/Image"]',
-  '[data-ref*="/Gallery/Photo"]',
   '[data-ref$="/Photo/Frame"]',
   '[data-ref^="Journal/Articles/"][data-ref$="/Image"]',
 ].join(', ');
 
-/** Section titles that rise on phones (the hero, Balance, Philosophy and Join titles have their own motion). */
-const TITLES = ['Story A', 'How It Works', 'Text Section', 'Big Quote', 'Journal', 'FAQ', 'Footer Container']
+/** Section titles that rise on phones (the hero, Balance, Philosophy, Works and Join titles keep their own motion). */
+const TITLES = ['How It Works', 'Text Section', 'Big Quote', 'Journal', 'FAQ', 'Footer Container']
   .map((r) => `[data-ref^="${r}"] h2`).join(', ');
 
 /**

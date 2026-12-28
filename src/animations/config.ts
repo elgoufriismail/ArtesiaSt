@@ -216,10 +216,10 @@ export const ANIM = {
   /* ── Phone motion (client change 2026-12-28: phone-only touches, film themed) ─────────────── */
   /** Phones only, skipped for prefers-reduced-motion. letterbox: two black bars cover the hero video and slide off
    *  (once per visit, sessionStorage), the headline words rise out of a blur behind them. focus: photos start soft
-   *  and slightly zoomed and pull into focus once any part is in view above `focus.margin` (once; side slides of
-   *  the swipe strips count as soon as they peek in). titles: section titles
+   *  and slightly zoomed and pull into focus once any part is in view above `focus.margin` (once; side cards of
+   *  the swipe deck count as soon as they peek in). titles: section titles
    *  rise from behind a bottom mask when they enter (replays after leaving, like B9). strip: swipe galleries scale
-   *  the off-centre slides down to `strip.minScale` and dim them to `strip.minOpacity` (mirrored in the Story / Services CSS). timecode: the corner timecode
+   *  the off-centre slides down to `strip.minScale` and dim them to `strip.minOpacity` (mirrored in the Services CSS). timecode: the corner timecode
    *  advances one frame per `timecode.pxPerFrame` px scrolled, at `timecode.fps`. */
   phone: {
     letterbox: { hold: 0.35, open: { duration: 1.3, ease: 'reveal' } as Tween, words: { from: { opacity: 0.001, y: 18, filter: 'blur(8px)' }, duration: 1.2, stagger: 0.08, delay: 0.55, ease: 'reveal' as EaseName } },

@@ -122,16 +122,3 @@
   .caption { margin-top: 10px; padding-bottom: 8px; font-size: 10px; gap: 8px; }
   .badge { display: none; }
 }
-
-/* phone (client change 2026-12-28): the gallery becomes a swipe strip, like scrubbing a film reel. useStrip sets
-   --d per slide (0 centred → 1 one slide away): side slides shrink and dim. Full bleed past the section padding. */
-.stripCol { width: 100%; margin-top: 48px; }
-.strip { display: flex; gap: 14px; margin: 0 -8px; padding: 0 15vw; overflow-x: auto; scroll-snap-type: x mandatory;
-  scrollbar-width: none; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
-.strip::-webkit-scrollbar { display: none; }
-.slide { flex: 0 0 70vw; scroll-snap-align: center; display: block; color: inherit;
-  transform: scale(calc(1 - (1 - 0.9) * var(--d, 0))); opacity: calc(1 - (1 - 0.5) * var(--d, 0)); transform-origin: 50% 50%; }
-.slideFrame { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 4px; }
-.slideFrame .photo { position: absolute; inset: 0; }
-.slide .caption { opacity: calc(1 - var(--d, 0)); }
-.slide .caption::after { transform: scaleX(calc(1 - var(--d, 0))); transition: none; }
