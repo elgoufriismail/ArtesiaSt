@@ -4,9 +4,8 @@ import { useEffect } from 'react';
 import { withBreakpoints } from '@/animations/core/media';
 import { focusPull, titleRise } from '@/animations/phone/phoneMotion';
 
-/** Photos that pull into focus on phones: service cards, Big Quote, team portraits (the Works section keeps its own reveal). */
+/** Photos that pull into focus on phones: Big Quote, team portraits (Works keeps its own reveal; Services has the curtain). */
 const FOCUS = [
-  '[data-ref^="Our Services/Cards/Container/"][data-ref$="/Image"]',
   '[data-ref$="/Photo/Frame"]',
   '[data-ref^="Journal/Articles/"][data-ref$="/Image"]',
 ].join(', ');

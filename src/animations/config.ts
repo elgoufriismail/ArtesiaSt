@@ -223,6 +223,9 @@ export const ANIM = {
   phone: {
     letterbox: { hold: 0.35, open: { duration: 1.3, ease: 'reveal' } as Tween, words: { from: { opacity: 0.001, y: 18, filter: 'blur(8px)' }, duration: 1.2, stagger: 0.08, delay: 0.55, ease: 'reveal' as EaseName } },
     focus: { margin: '0px 0px -12% 0px', from: { filter: 'blur(14px)', scale: 1.08 }, t: { duration: 1.5, ease: 'reveal' } as Tween },
+    /** Services cards: the curtain reveal plays once when `ratio` of the deck is in view: each card unmasks from the
+     *  bottom while its photo settles from `zoomFrom`, staggered. */
+    curtain: { ratio: 0.25, stagger: 0.14, zoomFrom: 1.18, t: { duration: 1.5, ease: 'reveal' } as Tween },
     titles: { y: 36, t: { duration: 1.1, ease: 'reveal' } as Tween },
     strip: { minScale: 0.9, minOpacity: 0.5 },
   },

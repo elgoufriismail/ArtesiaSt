@@ -5,8 +5,9 @@ import { ANIM } from '@/animations/config';
 
 /**
  * Swipe strip (phone, client change 2026-12-28): a horizontal scroll-snap row. On every scroll frame each slide gets
- * `--d` (0 = centred, 1 = one slide away or more), which the section's CSS turns into scale / dim, and the centred
- * slide's index is returned for the dots. `enabled` false = no listeners (other breakpoints).
+ * `--d` (0 = centred, 1 = one slide away or more) and `--s` (the same, signed: − left of centre, + right), which the
+ * section's CSS turns into scale / dim / inner parallax; the centred slide gets `data-active` and its index is
+ * returned for the dots. `enabled` false = no listeners (other breakpoints).
  */
 export function useStrip(scroller: RefObject<HTMLElement | null>, enabled: boolean) {
   const [active, setActive] = useState(0);
@@ -21,10 +22,12 @@ export function useStrip(scroller: RefObject<HTMLElement | null>, enabled: boole
       let best = 0, bestD = Infinity;
       [...el.children].forEach((c, i) => {
         const s = c as HTMLElement;
-        const d = Math.min(1, Math.abs(s.offsetLeft + s.offsetWidth / 2 - mid) / s.offsetWidth);
-        if (!reduce) s.style.setProperty('--d', d.toFixed(3));
+        const sd = Math.max(-1, Math.min(1, (s.offsetLeft + s.offsetWidth / 2 - mid) / s.offsetWidth));
+        const d = Math.abs(sd);
+        if (!reduce) { s.style.setProperty('--d', d.toFixed(3)); s.style.setProperty('--s', sd.toFixed(3)); }
         if (d < bestD) { bestD = d; best = i; }
       });
+      [...el.children].forEach((c, i) => (c as HTMLElement).toggleAttribute('data-active', i === best));
       setActive(best);
     };
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };

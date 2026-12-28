@@ -48,3 +48,23 @@ export function titleRise(els: HTMLElement[], cfg = ANIM.phone.titles) {
   els.forEach((el) => io.observe(el));
   return () => io.disconnect();
 }
+
+/** Curtain reveal (Services deck): once the deck is in view, each card opens from the bottom like a curtain lifting
+ *  while its photo settles from a slight zoom, one after another. Inline styles are cleared at the end, so the CSS
+ *  drift / parallax take over. */
+export function curtainReveal(deck: HTMLElement, cards: HTMLElement[], photos: HTMLElement[], cfg = ANIM.phone.curtain) {
+  if (!cards.length) return () => {};
+  gsap.set(cards, { clipPath: 'inset(100% 0% 0% 0%)' });
+  // the photos' CSS drift transition would smooth every tween frame: off during the reveal, back afterwards
+  gsap.set(photos, { scale: cfg.zoomFrom, transition: 'none' });
+  let tl: gsap.core.Timeline | null = null;
+  const io = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return;
+    io.disconnect();
+    tl = gsap.timeline()
+      .to(cards, { clipPath: 'inset(0% 0% 0% 0%)', ...cfg.t, stagger: cfg.stagger, clearProps: 'clipPath' }, 0)
+      .to(photos, { scale: 1, ...cfg.t, duration: cfg.t.duration + 0.4, stagger: cfg.stagger, clearProps: 'transform,transition' }, 0);
+  }, { threshold: cfg.ratio });
+  io.observe(deck);
+  return () => { io.disconnect(); tl?.kill(); };
+}

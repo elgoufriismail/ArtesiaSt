@@ -42,3 +42,14 @@
   .card { height: 440px; border-radius: 4px; }
   .label { opacity: calc(1 - var(--d, 0)); }
 }
+
+/* phone photo motion (client change 2026-12-28), skipped for reduce motion:
+   - window parallax: the photo frame is 20 % wider than the card and slides against the swipe (--s = signed
+     distance from centre, set by useStrip), so the photo moves slower than its card, as through a window
+   - slow drift: the centred card's photo pushes in very slowly (Ken Burns); it eases back when it leaves centre
+   - curtain reveal on arrival: animations/phone curtainReveal (inline styles, cleared afterwards) */
+@media (max-width: 809.98px) and (prefers-reduced-motion: no-preference) {
+  .image { left: -10%; width: 120%; transform: translateX(calc(var(--s, 0) * -8%)); will-change: transform; }
+  .image > img { transform: scale(1); transform-origin: 50% 60%; transition: transform 1.4s var(--ease-reveal); }
+  .slot[data-active] .image > img { transform: scale(1.07); transition: transform 9s cubic-bezier(0.25, 0.1, 0.25, 1); }
+}

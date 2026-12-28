@@ -7,6 +7,7 @@ import { StripDots } from '@/components/ui/StripDots';
 import { useBreakpoint } from '@/hooks/useBreakpoint';
 import { ParallaxImage } from '@/components/media/ParallaxImage';
 import { cardProximity } from '@/animations/hover/cardProximity';
+import { curtainReveal } from '@/animations/phone/phoneMotion';
 import { SERVICES } from '@/content/site';
 import { externalProps } from '@/lib/links';
 import styles from './Services.module.css';
@@ -30,7 +31,14 @@ export function Services() {
   const active = useStrip(deck, bp === 'phone');
 
   useGsap(root, (bp) => {
-    if (bp !== 'desktop' || !root.current) return;
+    if (!root.current) return;
+    // phone (client change 2026-12-28): curtain reveal of the deck; drift + window parallax are CSS (useStrip vars)
+    if (bp === 'phone') {
+      if (!deck.current || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const cards = [...deck.current.querySelectorAll<HTMLElement>('[data-card-box]')];
+      return curtainReveal(deck.current, cards, cards.map((c) => c.querySelector<HTMLElement>('[data-ref$="/Image"] > img')!).filter(Boolean));
+    }
+    if (bp !== 'desktop') return;
     const cards = [...root.current.querySelectorAll<HTMLElement>('[data-card]')].map((slot) => ({
       slot,
       box: slot.querySelector<HTMLElement>('[data-card-box]')!,
