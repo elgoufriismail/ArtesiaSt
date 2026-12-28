@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, type RefObject } from 'react';
+import { useEffect, useRef, useState, type RefObject } from 'react';
 
 export interface LoopVideoSource { src: string; media?: string }
 export interface LoopPoster { src: string; media?: string }
@@ -14,37 +14,45 @@ export interface LoopPoster { src: string; media?: string }
  * media), visible until the first frame paints. object-position is `--loop-pos` when the className sets it, else
  * `position`, so CSS can re-frame a differently shaped source per breakpoint.
  */
-export function LoopVideo({ sources, posters, className, position, pauseWhenOutside }: {
-  sources: readonly LoopVideoSource[]; posters: readonly LoopPoster[]; className?: string; position: string;
+export function LoopVideo({ sources, posters, animated, className, position, pauseWhenOutside }: {
+  sources: readonly LoopVideoSource[]; posters: readonly LoopPoster[]; animated?: readonly LoopPoster[]; className?: string; position: string;
   pauseWhenOutside?: RefObject<HTMLElement | null>;
 }) {
   const ref = useRef<HTMLVideoElement>(null);
+  // client change 2026-12-28: some phones refuse to autoplay any video (iPhone Low Power Mode, data savers, some
+  // browsers). Then the same loop is shown as an animated image (`animated`), which no phone blocks.
+  const [blocked, setBlocked] = useState(false);
   useEffect(() => {
     const v = ref.current;
-    if (!v) return;
+    if (!v || blocked) return;
     v.muted = true;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
     let visible = true;
     v.defaultMuted = true;
-    const sync = () => { if (reduce.matches || !visible || document.hidden) v.pause(); else v.play().catch(() => {}); };
+    const fallBack = () => { if (animated?.length && !reduce.matches) setBlocked(true); };
+    const sync = () => {
+      if (reduce.matches || !visible || document.hidden) { v.pause(); return; }
+      v.play().catch((e: DOMException) => { if (e?.name === 'NotAllowedError') fallBack(); });
+    };
     const target = pauseWhenOutside?.current;
     const io = target ? new IntersectionObserver(([e]) => { visible = e.isIntersecting; sync(); }) : null;
     if (io && target) io.observe(target);
     reduce.addEventListener('change', sync);
-    // Phones can refuse the first autoplay (iPhone Low Power Mode, data savers, some browsers): retry once data is
-    // ready, when the tab comes back, and on the visitor's first touch / scroll (a gesture always allows play()).
+    // retry once data is ready, when the tab comes back and on taps; a browser that silently keeps the video paused
+    // although it has data (no error) gets the animated image after `watchdog` ms
     const kick = () => { if (v.paused) sync(); };
-    const gestures = ['touchstart', 'pointerdown', 'scroll', 'keydown'] as const;
+    const gestures = ['touchend', 'click', 'keydown'] as const;
+    const watchdog = window.setTimeout(() => { if (visible && !document.hidden && v.readyState >= 2 && v.paused) fallBack(); }, 3000);
     v.addEventListener('canplay', kick);
     document.addEventListener('visibilitychange', sync);
     gestures.forEach((g) => window.addEventListener(g, kick, { passive: true }));
     sync();
     return () => {
-      io?.disconnect(); reduce.removeEventListener('change', sync); v.removeEventListener('canplay', kick);
+      clearTimeout(watchdog); io?.disconnect(); reduce.removeEventListener('change', sync); v.removeEventListener('canplay', kick);
       document.removeEventListener('visibilitychange', sync); gestures.forEach((g) => window.removeEventListener(g, kick));
       v.pause();
     };
-  }, [pauseWhenOutside]);
+  }, [pauseWhenOutside, animated, blocked]);
   const fit = { objectFit: 'cover', objectPosition: `var(--loop-pos, ${position})` } as const;
   const fallback = posters[posters.length - 1];
   return (
@@ -53,7 +61,14 @@ export function LoopVideo({ sources, posters, className, position, pauseWhenOuts
         {posters.slice(0, -1).map((p) => <source key={p.src} srcSet={p.src} media={p.media} />)}
         <img className={className} src={fallback.src} alt="" aria-hidden="true" decoding="async" fetchPriority="high" style={fit} />
       </picture>
+      {blocked && animated && (
+        <picture>
+          {animated.slice(0, -1).map((p) => <source key={p.src} srcSet={p.src} media={p.media} type="image/webp" />)}
+          <img className={className} src={animated[animated.length - 1].src} alt="" aria-hidden="true" decoding="async" style={fit} />
+        </picture>
+      )}
       <video
+        hidden={blocked}
         ref={ref}
         className={className}
         muted

@@ -22,6 +22,12 @@ export const HERO_VIDEO = {
     { src: '/media/hero-poster-9x16.jpg', media: VERTICAL },
     { src: '/media/hero-poster.jpg' },
   ],
+  /** animated WebP copies of the loop (18 fps, 720×1280 / 960×540), shown only when a phone refuses to play the video
+   *  (iPhone Low Power Mode, data savers, autoplay blocking); animated images are never blocked */
+  animated: [
+    { src: '/media/hero-loop-9x16.webp', media: VERTICAL },
+    { src: '/media/hero-loop.webp' },
+  ],
   /** object-position of the horizontal render; the vertical one is centred by Hero.module.css (--loop-pos, same
    *  media query as VERTICAL) */
   position: '53.6% 40%',
