@@ -79,7 +79,7 @@ export function Hero() {
             <span className={`${styles.circle} ${styles.c3}`} />
           </div>
           <div ref={portrait} className={styles.layer} data-ref="Page Intro/Image Container/Image/Hero Image">
-            <LoopVideo sources={HERO_VIDEO.sources} posters={HERO_VIDEO.posters} animated={HERO_VIDEO.animated} position={HERO_VIDEO.position} className={styles.fill} pauseWhenOutside={hero} />
+            <LoopVideo sources={HERO_VIDEO.sources} posters={HERO_VIDEO.posters} animated={HERO_VIDEO.animated} ignoreReducedMotion position={HERO_VIDEO.position} className={styles.fill} pauseWhenOutside={hero} />
             <NoiseOverlay tile="a" opacity={0.1} />
           </div>
         </div>

@@ -8,15 +8,16 @@ export interface LoopPoster { src: string; media?: string }
 /**
  * Muted, looping, inline background video (client hero). Browsers only autoplay muted inline video; React does not
  * render the `muted` attribute, so it is set on the element and play() is called after mount (the poster shows
- * until then). Paused for prefers-reduced-motion (the poster stays) and while `pauseWhenOutside` is off screen.
+ * until then). Paused while `pauseWhenOutside` is off screen, and for prefers-reduced-motion unless `ignoreReducedMotion`
+ * (client change 2026-12-28: the hero character keeps looping for Reduce Motion users; it is a slow, calm loop).
  * Sources are tried in order: a source's `media` query picks the file per screen (e.g. a vertical cut on phones).
  * Posters work the same way: they are a <picture> under the video (the video's own poster attribute can't vary by
  * media), visible until the first frame paints. object-position is `--loop-pos` when the className sets it, else
  * `position`, so CSS can re-frame a differently shaped source per breakpoint.
  */
-export function LoopVideo({ sources, posters, animated, className, position, pauseWhenOutside }: {
+export function LoopVideo({ sources, posters, animated, className, position, pauseWhenOutside, ignoreReducedMotion }: {
   sources: readonly LoopVideoSource[]; posters: readonly LoopPoster[]; animated?: readonly LoopPoster[]; className?: string; position: string;
-  pauseWhenOutside?: RefObject<HTMLElement | null>;
+  pauseWhenOutside?: RefObject<HTMLElement | null>; ignoreReducedMotion?: boolean;
 }) {
   const ref = useRef<HTMLVideoElement>(null);
   // client change 2026-12-28: some phones refuse to autoplay any video (iPhone Low Power Mode, data savers, some
@@ -42,7 +43,8 @@ export function LoopVideo({ sources, posters, animated, className, position, pau
     const v = ref.current;
     if (!v || blocked) return;
     v.muted = true;
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const reduce = { get matches() { return !ignoreReducedMotion && mq.matches; } };
     let visible = true;
     v.defaultMuted = true;
     const fallBack = () => { if (animated?.length && !reduce.matches) setBlocked(true); };
@@ -53,7 +55,7 @@ export function LoopVideo({ sources, posters, animated, className, position, pau
     const target = pauseWhenOutside?.current;
     const io = target ? new IntersectionObserver(([e]) => { visible = e.isIntersecting; sync(); }) : null;
     if (io && target) io.observe(target);
-    reduce.addEventListener('change', sync);
+    mq.addEventListener('change', sync);
     // retry once data is ready, when the tab comes back and on taps; a browser that silently keeps the video paused
     // although it has data (no error) gets the animated image after `watchdog` ms
     const kick = () => { if (v.paused) sync(); };
@@ -71,11 +73,11 @@ export function LoopVideo({ sources, posters, animated, className, position, pau
     gestures.forEach((g) => window.addEventListener(g, kick, { passive: true }));
     sync();
     return () => {
-      clearTimeout(watchdog); v.removeEventListener('error', fallBack); lastSource?.removeEventListener('error', fallBack); io?.disconnect(); reduce.removeEventListener('change', sync); v.removeEventListener('canplay', kick);
+      clearTimeout(watchdog); v.removeEventListener('error', fallBack); lastSource?.removeEventListener('error', fallBack); io?.disconnect(); mq.removeEventListener('change', sync); v.removeEventListener('canplay', kick);
       document.removeEventListener('visibilitychange', sync); gestures.forEach((g) => window.removeEventListener(g, kick));
       v.pause();
     };
-  }, [pauseWhenOutside, animated, blocked]);
+  }, [pauseWhenOutside, animated, blocked, ignoreReducedMotion]);
   const fit = { objectFit: 'cover', objectPosition: `var(--loop-pos, ${position})` } as const;
   const fallback = posters[posters.length - 1];
   return (
