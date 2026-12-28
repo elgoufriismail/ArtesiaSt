@@ -20,7 +20,7 @@ export function LoopVideo({ sources, posters, animated, className, position, pau
 }) {
   const ref = useRef<HTMLVideoElement>(null);
   // client change 2026-12-28: some phones refuse to autoplay any video (iPhone Low Power Mode, data savers, some
-  // browsers). Then the same loop is shown as an animated image (`animated`), which no phone blocks.
+  // browsers) or can't decode it. Then the same loop is shown as an animated image (`animated`), which no phone blocks.
   const [blocked, setBlocked] = useState(false);
   useEffect(() => {
     const v = ref.current;
@@ -42,13 +42,21 @@ export function LoopVideo({ sources, posters, animated, className, position, pau
     // although it has data (no error) gets the animated image after `watchdog` ms
     const kick = () => { if (v.paused) sync(); };
     const gestures = ['touchend', 'click', 'keydown'] as const;
-    const watchdog = window.setTimeout(() => { if (visible && !document.hidden && v.readyState >= 2 && v.paused) fallBack(); }, 3000);
+    const watchdog = window.setTimeout(() => {
+      if (!visible || document.hidden || !v.paused) return;
+      // has data but stays paused (silent block), or could not load / decode any source
+      if (v.readyState >= 2 || v.error || v.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) fallBack();
+    }, 3000);
+    // a video the phone can't decode: the last <source> (or the element) fires 'error' → animated image
+    const lastSource = v.querySelector('source:last-of-type');
+    v.addEventListener('error', fallBack);
+    lastSource?.addEventListener('error', fallBack);
     v.addEventListener('canplay', kick);
     document.addEventListener('visibilitychange', sync);
     gestures.forEach((g) => window.addEventListener(g, kick, { passive: true }));
     sync();
     return () => {
-      clearTimeout(watchdog); io?.disconnect(); reduce.removeEventListener('change', sync); v.removeEventListener('canplay', kick);
+      clearTimeout(watchdog); v.removeEventListener('error', fallBack); lastSource?.removeEventListener('error', fallBack); io?.disconnect(); reduce.removeEventListener('change', sync); v.removeEventListener('canplay', kick);
       document.removeEventListener('visibilitychange', sync); gestures.forEach((g) => window.removeEventListener(g, kick));
       v.pause();
     };

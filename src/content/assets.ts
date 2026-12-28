@@ -14,6 +14,9 @@ const s = (slot: string, width: number, height: number, position = '50% 50%') =>
 const VERTICAL = '(max-width: 809.98px), (max-width: 1199.98px) and (orientation: portrait)';
 export const HERO_VIDEO = {
   sources: [
+    // client change 2026-12-28: vertical cuts are H.264 Main@4.0 / Main@3.1 (was High@5.0, which older and budget
+    // phones can't decode); small phones get the 720×1280 cut
+    { src: '/media/hero-loop-9x16-720.mp4', media: '(max-width: 375px)' },
     { src: '/media/hero-loop-9x16.mp4', media: VERTICAL },
     { src: '/media/hero-loop-720.mp4', media: '(max-width: 1199.98px)' },
     { src: '/media/hero-loop.mp4' },
