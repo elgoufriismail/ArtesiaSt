@@ -5,6 +5,7 @@ import '@/styles/tokens.css';
 import '@/styles/typography.css';
 import '@/styles/base.css';
 import '@/styles/cursor.css';
+import { Analytics } from '@vercel/analytics/next';
 import { SmoothScroll } from '@/components/providers/SmoothScroll';
 import { hoverCssVars } from '@/animations/hover/hoverVars';
 import { BRAND, SITE } from '@/content/site';
@@ -24,6 +25,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" style={hoverCssVars() as React.CSSProperties}>
       <body>
         <SmoothScroll>{children}</SmoothScroll>
+        {/* Vercel Web Analytics: visits, pages, countries, devices, referrers; cookie-free, no personal data */}
+        <Analytics />
       </body>
     </html>
   );
