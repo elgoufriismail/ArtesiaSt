@@ -52,12 +52,19 @@ export function Services() {
     <div ref={root} id="services" className={styles.root} data-ref="Our Services" data-nav-theme="dark">
       <div className={styles.cards} data-ref="Our Services/Cards">
         <div ref={deck} className={styles.container} data-ref={C}>
-          {SERVICES.cards.map((c) => {
+          {SERVICES.cards.map((c, i) => {
             const card = `${C}/Card ${c.key} Container`, link = `${card}/${variant}`;
             return (
               <div key={c.key} className={styles.slot} data-card="" data-ref={card}>
                 <a className={styles.card} href={SERVICES.href} {...externalProps(SERVICES.href)} aria-label={`${c.name} project`} data-card-box="" data-ref={link}>
                   <ParallaxImage slot={c.slot} intensity="services" className={styles.image} dataRef={`${link}/Image`} />
+                  {/* phone: project number + name, revealed when the card lands in the centre (CSS) */}
+                  <div className={styles.caption} aria-hidden="true">
+                    <span className={styles.capNum}><span>{String(i + 1).padStart(2, '0')}</span> / {String(SERVICES.cards.length).padStart(2, '0')}</span>
+                    <span className={styles.capName}>
+                      {c.name.split('').map((ch, k) => <span key={k} style={{ '--i': k } as React.CSSProperties}>{ch === ' ' ? '\u00a0' : ch}</span>)}
+                    </span>
+                  </div>
                   <div className={styles.readMore} data-ref={`${link}/Read More`}>
                     <span className={styles.dot} data-ref={`${link}/Read More/Circle A`} />
                     <span className={`t-eyebrow ${styles.label}`} data-card-label="">{SERVICES.readMore}</span>

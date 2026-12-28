@@ -227,7 +227,8 @@ export const ANIM = {
      *  bottom while its photo settles from `zoomFrom`, staggered. */
     curtain: { ratio: 0.25, stagger: 0.14, zoomFrom: 1.18, t: { duration: 1.5, ease: 'reveal' } as Tween },
     titles: { y: 36, t: { duration: 1.1, ease: 'reveal' } as Tween },
-    strip: { minScale: 0.9, minOpacity: 0.5 },
+    /** velocity: swipe speed in px/frame that counts as full lean (--v = ±1), and the per-frame chase factor */
+    strip: { minScale: 0.9, minOpacity: 0.5, velocity: { speedFull: 38, ease: 0.18 } },
   },
 
   /* ── B13 footer background ───────────────────────────────────────── */
