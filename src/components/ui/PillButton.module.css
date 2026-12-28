@@ -56,3 +56,9 @@
 .white .dotB { background: var(--c-green); }
 @media (hover: hover) { .white:hover .label { color: var(--c-green); } }
 .white.active .label { color: var(--c-green); }
+
+/* touch screens (client change 2026-12-28): the pill presses in under the finger and springs back */
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+  .pill { transition: transform 0.45s var(--ease-reveal); }
+  .pill:active { transform: scale(0.94); transition-duration: 0.12s; }
+}

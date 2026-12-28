@@ -5,6 +5,7 @@ import { useBreakpoint } from '@/hooks/useBreakpoint';
 import { useGsap } from '@/hooks/useGsap';
 import { heroWordReveal } from '@/animations/load/heroWords';
 import { heroSequence } from '@/animations/sequences/heroSequence';
+import { letterbox } from '@/animations/phone/phoneMotion';
 import { SplitWords } from '@/components/ui/SplitWords';
 import { PillButton } from '@/components/ui/PillButton';
 import { StandInImage } from '@/components/media/StandInImage';
@@ -38,6 +39,7 @@ export function Hero() {
   const intro = useRef<HTMLDivElement>(null);
   const paragraph = useRef<HTMLDivElement>(null);
   const cta = useRef<HTMLDivElement>(null);
+  const bars = useRef<HTMLDivElement>(null);
   // original renders no spacer on phone, so its intro column is layer "Section#2" there (data-ref contract)
   const introRef = useBreakpoint() === 'phone' ? 'Page Intro/Hero/Text/Text/Section#2' : 'Page Intro/Hero/Text/Text/Section#3';
 
@@ -57,6 +59,10 @@ export function Hero() {
       paragraph: paragraph.current,
       cta: cta.current,
     }, bp);
+    // phone (client change 2026-12-28): cinematic opening, letterbox bars slide off while the headline rises
+    if (bp === 'phone' && bars.current && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return letterbox([...bars.current.children] as HTMLElement[], [...(h1.current?.querySelectorAll<HTMLElement>('[data-word]') ?? [])]);
+    }
   });
 
   return (
@@ -79,6 +85,10 @@ export function Hero() {
         </div>
       </div>
 
+      <div ref={bars} className={styles.letterbox} aria-hidden="true">
+        <span className={styles.bar} />
+        <span className={styles.bar} />
+      </div>
       <div ref={hero} className={styles.hero} data-ref="Page Intro/Hero">
         <div ref={lines} className={styles.lines} aria-hidden="true" data-ref="Page Intro/Hero/Animated Lines">
           <div ref={lineA} className={styles.lineWrap}><DrawnPath ref={pathA} name="heroA" stroke="#fff" dataRef="Page Intro/Hero/Animated Lines/path-1" /></div>

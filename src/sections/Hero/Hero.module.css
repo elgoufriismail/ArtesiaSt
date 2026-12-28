@@ -136,3 +136,12 @@
   .introContainer > div:first-child { opacity: 0.001; transform: translateY(-20px); }
   .introContainer > div:last-child { opacity: 0.001; transform: translateY(20px); }
 }
+
+/* phone: cinematic opening (client change 2026-12-28). Two black bars cover the video and slide off (Hero.tsx →
+   animations/phone/letterbox). Fallback: they hide themselves after 4 s if the script never runs. */
+.letterbox { display: none; }
+@media (max-width: 809.98px) and (prefers-reduced-motion: no-preference) {
+  .letterbox { position: absolute; top: 0; left: 0; right: 0; height: 100svh; z-index: 3; display: flex; flex-direction: column; pointer-events: none; animation: letterboxFallback 0s 4s forwards; }
+  .bar { flex: 1; background: #0b0708; will-change: transform; }
+}
+@keyframes letterboxFallback { to { visibility: hidden; } }

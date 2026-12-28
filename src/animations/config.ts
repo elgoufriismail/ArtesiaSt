@@ -213,6 +213,22 @@ export const ANIM = {
     wander: { x: 0.23, y: 0.37, spanX: 0.4, spanY: 0.32 },
   },
 
+  /* ── Phone motion (client change 2026-12-28: phone-only touches, film themed) ─────────────── */
+  /** Phones only, skipped for prefers-reduced-motion. letterbox: two black bars cover the hero video and slide off
+   *  (once per visit, sessionStorage), the headline words rise out of a blur behind them. focus: photos start soft
+   *  and slightly zoomed and pull into focus once any part is in view above `focus.margin` (once; side slides of
+   *  the swipe strips count as soon as they peek in). titles: section titles
+   *  rise from behind a bottom mask when they enter (replays after leaving, like B9). strip: swipe galleries scale
+   *  the off-centre slides down to `strip.minScale` and dim them to `strip.minOpacity` (mirrored in the Story / Services CSS). timecode: the corner timecode
+   *  advances one frame per `timecode.pxPerFrame` px scrolled, at `timecode.fps`. */
+  phone: {
+    letterbox: { hold: 0.35, open: { duration: 1.3, ease: 'reveal' } as Tween, words: { from: { opacity: 0.001, y: 18, filter: 'blur(8px)' }, duration: 1.2, stagger: 0.08, delay: 0.55, ease: 'reveal' as EaseName } },
+    focus: { margin: '0px 0px -12% 0px', from: { filter: 'blur(14px)', scale: 1.08 }, t: { duration: 1.5, ease: 'reveal' } as Tween },
+    titles: { y: 36, t: { duration: 1.1, ease: 'reveal' } as Tween },
+    strip: { minScale: 0.9, minOpacity: 0.5 },
+    timecode: { fps: 24, pxPerFrame: 6 },
+  },
+
   /* ── B13 footer background ───────────────────────────────────────── */
   /** Footer background sits `offset` px above the footer and travels 0 → offset as it scrolls in
    *  (linear, from its top entering the viewport to the page end) — recon: 320 @1440, 160 @1024. */

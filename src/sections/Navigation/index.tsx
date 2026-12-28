@@ -12,6 +12,7 @@ import { NavLink } from '@/components/ui/NavLink';
 import { PillButton } from '@/components/ui/PillButton';
 import { NAV } from '@/content/site';
 import { MobileMenu } from './MobileMenu';
+import { Timecode } from '@/components/ui/Timecode';
 import styles from './Navigation.module.css';
 
 /**
@@ -73,6 +74,7 @@ export function Navigation() {
           />
         </div>
       </nav>
+      <Timecode />
       <MobileMenu open={menu.open} onClose={() => menu.setOpen(false)} />
     </header>
   );

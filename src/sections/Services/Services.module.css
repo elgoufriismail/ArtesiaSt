@@ -29,3 +29,16 @@
   .slot, .card { height: 400px; }
   .image { left: 0; top: 0; width: 100%; height: 100%; transform: none; }
 }
+
+/* phone (client change 2026-12-28): swipe deck. useStrip sets --d per card (0 centred → 1 one card away): side
+   cards shrink and dim, the centred card shows its "read more" label. */
+@media (max-width: 809.98px) {
+  .cards { flex-direction: column; padding: 0; }
+  .container { flex-direction: row; gap: 12px; padding: 0 15vw; overflow-x: auto; scroll-snap-type: x mandatory;
+    scrollbar-width: none; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
+  .container::-webkit-scrollbar { display: none; }
+  .slot { flex: 0 0 70vw; height: 440px; scroll-snap-align: center;
+    transform: scale(calc(1 - (1 - 0.9) * var(--d, 0))); opacity: calc(1 - (1 - 0.5) * var(--d, 0)); }
+  .card { height: 440px; border-radius: 4px; }
+  .label { opacity: calc(1 - var(--d, 0)); }
+}

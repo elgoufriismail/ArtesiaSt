@@ -2,6 +2,8 @@
 
 import { useRef } from 'react';
 import { useGsap } from '@/hooks/useGsap';
+import { useStrip, goToSlide } from '@/hooks/useStrip';
+import { StripDots } from '@/components/ui/StripDots';
 import { useBreakpoint } from '@/hooks/useBreakpoint';
 import { ParallaxImage } from '@/components/media/ParallaxImage';
 import { cardProximity } from '@/animations/hover/cardProximity';
@@ -21,7 +23,11 @@ import styles from './Services.module.css';
  */
 export function Services() {
   const root = useRef<HTMLDivElement>(null);
-  const variant = useBreakpoint() === 'desktop' ? 'Desktop' : 'Touch';
+  const deck = useRef<HTMLDivElement>(null);
+  const bp = useBreakpoint();
+  const variant = bp === 'desktop' ? 'Desktop' : 'Touch';
+  // phone (client change 2026-12-28): the cards are a swipe deck (CSS scroll-snap + useStrip) with dots
+  const active = useStrip(deck, bp === 'phone');
 
   useGsap(root, (bp) => {
     if (bp !== 'desktop' || !root.current) return;
@@ -37,7 +43,7 @@ export function Services() {
   return (
     <div ref={root} id="services" className={styles.root} data-ref="Our Services" data-nav-theme="dark">
       <div className={styles.cards} data-ref="Our Services/Cards">
-        <div className={styles.container} data-ref={C}>
+        <div ref={deck} className={styles.container} data-ref={C}>
           {SERVICES.cards.map((c) => {
             const card = `${C}/Card ${c.key} Container`, link = `${card}/${variant}`;
             return (
@@ -53,6 +59,7 @@ export function Services() {
             );
           })}
         </div>
+        {bp === 'phone' && <StripDots count={SERVICES.cards.length} active={active} onSelect={(n) => goToSlide(deck.current, n)} label="Projects" />}
       </div>
     </div>
   );

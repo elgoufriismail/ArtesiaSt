@@ -25,13 +25,25 @@ export function LoopVideo({ sources, posters, className, position, pauseWhenOuts
     v.muted = true;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
     let visible = true;
-    const sync = () => { if (reduce.matches || !visible) v.pause(); else v.play().catch(() => {}); };
+    v.defaultMuted = true;
+    const sync = () => { if (reduce.matches || !visible || document.hidden) v.pause(); else v.play().catch(() => {}); };
     const target = pauseWhenOutside?.current;
     const io = target ? new IntersectionObserver(([e]) => { visible = e.isIntersecting; sync(); }) : null;
     if (io && target) io.observe(target);
     reduce.addEventListener('change', sync);
+    // Phones can refuse the first autoplay (iPhone Low Power Mode, data savers, some browsers): retry once data is
+    // ready, when the tab comes back, and on the visitor's first touch / scroll (a gesture always allows play()).
+    const kick = () => { if (v.paused) sync(); };
+    const gestures = ['touchstart', 'pointerdown', 'scroll', 'keydown'] as const;
+    v.addEventListener('canplay', kick);
+    document.addEventListener('visibilitychange', sync);
+    gestures.forEach((g) => window.addEventListener(g, kick, { passive: true }));
     sync();
-    return () => { io?.disconnect(); reduce.removeEventListener('change', sync); v.pause(); };
+    return () => {
+      io?.disconnect(); reduce.removeEventListener('change', sync); v.removeEventListener('canplay', kick);
+      document.removeEventListener('visibilitychange', sync); gestures.forEach((g) => window.removeEventListener(g, kick));
+      v.pause();
+    };
   }, [pauseWhenOutside]);
   const fit = { objectFit: 'cover', objectPosition: `var(--loop-pos, ${position})` } as const;
   const fallback = posters[posters.length - 1];
@@ -45,6 +57,7 @@ export function LoopVideo({ sources, posters, className, position, pauseWhenOuts
         ref={ref}
         className={className}
         muted
+        autoPlay
         loop
         playsInline
         preload="auto"

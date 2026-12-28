@@ -1,6 +1,7 @@
 import { ProgressiveBlur } from '@/components/decor/ProgressiveBlur';
 import { WavesBackground } from '@/components/decor/WavesBackground';
 import { Navigation } from '@/sections/Navigation';
+import { PhoneMotion } from '@/components/providers/PhoneMotion';
 import { Hero } from '@/sections/Hero';
 import { BalanceSection } from '@/sections/BalanceSection';
 import { Services } from '@/sections/Services';
@@ -41,6 +42,7 @@ export default function Home() {
       </main>
       <Footer />
       <Navigation />
+      <PhoneMotion />
     </>
   );
 }

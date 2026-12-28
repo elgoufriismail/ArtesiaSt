@@ -126,3 +126,12 @@
   .rule { width: 120px; }
   .aura, .pillWrap::after { animation: none !important; }
 }
+
+/* phone (client change 2026-12-28): "Apply now" draws the eye with a warm breathing glow on top of the halo */
+@media (max-width: 809.98px) and (prefers-reduced-motion: no-preference) {
+  .pillWrap::before { content: ''; position: absolute; inset: -6px; border-radius: var(--r-pill); pointer-events: none; opacity: 0;
+    background: radial-gradient(closest-side, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0)); filter: blur(8px); }
+  .root[data-in] .pillWrap::before { animation: glow 3.2s 1.6s ease-in-out infinite; }
+  .pillWrap > * { position: relative; }
+}
+@keyframes glow { 0%, 100% { opacity: 0.15; transform: scale(0.96); } 50% { opacity: 0.85; transform: scale(1.06); } }
